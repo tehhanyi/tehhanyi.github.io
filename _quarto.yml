@@ -1,0 +1,30 @@
+project:
+  type: website
+  output-dir: doc
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    toc-depth: 3
+    toc-location: left
+    number-sections: true
+
+title: "Teh Han Yi Personal Website"
+author: "Teh Han Yi"
+description: "An aspiring developer and data scientist."
+
+website:
+  navbar:
+    title: "Han Yi's Personal Website"
+    left:
+      - text: "Home page"
+        href: index.qmd
+      - text: "About Me (Professional)"
+        href: about1.qmd
+      - text: "About Me (Personal)"
+        href: about2.qmd
+      - text: "Reflection"
+        href: reflection.qmd
+      

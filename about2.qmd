@@ -1,0 +1,22 @@
+# About Me Page
+
+## Hobby
+
+### Rock Climbing
+
+I love rock climbing and bouldering 
+
+![pic1](images/pic1.jpeg){height="300px"} ![pic2](images/pic2.jpeg){height="300px"}
+
+I usually share about my personal growth and progress [here](https://t.me/climbNyap)!
+
+### Film
+
+I enjoy taking film pictures or making random youtube vlogs especially when I am overseas, my films are shot in 35mm.
+
+![film1](images/film1.jpg){height="400px"} ![film2](images/film2.jpg){height="400px"}
+![film3](images/film3.jpg){height="400px"}
+
+{{< video https://www.youtube.com/watch?v=k82HrmzYGOA width="600" height="400" >}}
+
+<hr>

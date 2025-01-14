@@ -1,0 +1,81 @@
+---
+editor: 
+  markdown: 
+    wrap: 72
+---
+
+# About Me Page
+
+## Education
+
+-   **Bachelor of Science (Honours) in Applied
+    Computing**<img src="images/sit_logo.png" alt="SIT Logo" style="width:100px; display:inline-block; margin-left:10px;"/>
+    -   *Singapore Institute of Technology (2023-2026)*
+    -   CBJ Foundation Scholarship Recipient
+-   **Diploma in Computer Engineering**
+    <img src="images/sp_logo.png" alt="SIT Logo" style="width:100px; display:inline-block; margin-left:10px;"/>
+    -   *Singapore Polytechnic (2020-2022)*
+-   **Higher NITEC in Electronics
+    Engineering**<img src="images/ite_logo.png" alt="SIT Logo" style="width:100px; display:inline-block; margin-left:10px;"/>
+    -   *ITE College Central (2018-2020)*
+    -   SEIT Director’s List for three consecutive semesters
+
+## Work Experience
+
+-   **Mobile App Developer (Advisory), Part-time**
+    -   *BevEat (2023 - Present)*
+-   **Lead Mobile App Developer, Full-time**
+    -   *BevEat (2022 - 2023)*
+-   **Crew Member, Part-time**
+    -   *VIVITA Singapore (2020 - 2022)*
+    
+### 🛠️ My favourite tools
+
+::: {style="display: flex; flex-wrap: wrap;"}
+![VSC](https://img.shields.io/badge/Visual_Studio_Code-0078D4?style=for-the-badge&logo=visual%20studio%20code&logoColor=white)
+![XCode](https://img.shields.io/badge/Xcode-007ACC?style=for-the-badge&logo=Xcode&logoColor=white)
+![Android
+Studio](https://img.shields.io/badge/Android_Studio-3DDC84?style=for-the-badge&logo=android-studio&logoColor=white)
+![IntelliJ
+IDEA](https://img.shields.io/badge/IntelliJ_IDEA-000000.svg?style=for-the-badge&logo=intellij-idea&logoColor=white)
+![Git](https://img.shields.io/badge/GIT-E44C30?style=for-the-badge&logo=git&logoColor=white)
+![Bitbucket](https://img.shields.io/badge/Bitbucket-0747a6?style=for-the-badge&logo=bitbucket&logoColor=white)
+![Stack
+Overflow](https://img.shields.io/badge/Stack_Overflow-FE7A16?style=for-the-badge&logo=stack-overflow&logoColor=white)
+![Codepen](https://img.shields.io/badge/Codepen-000000?style=for-the-badge&logo=codepen&logoColor=white)
+![Postman](https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=Postman&logoColor=white)
+![Figma](https://img.shields.io/badge/Figma-F24E1E?style=for-the-badge&logo=figma&logoColor=white)
+![Jira](https://img.shields.io/badge/Jira-0052CC?style=for-the-badge&logo=Jira&logoColor=white)
+![Notion](https://img.shields.io/badge/Notion-000000?style=for-the-badge&logo=notion&logoColor=white)
+![GitHub Copilot](https://img.shields.io/badge/github_copilot-8957E5?style=for-the-badge&logo=github-copilot&logoColor=white)
+:::
+
+### 👩🏻‍💻 I love working with these languages and frameworks
+<div style="display: flex; flex-wrap: wrap;">
+  ![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)
+  ![Dart](https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white)
+  ![Kotlin](https://img.shields.io/badge/Kotlin-0095D5?&style=for-the-badge&logo=kotlin&logoColor=white)
+  ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+  ![Swift](https://img.shields.io/badge/Swift-FA7343?style=for-the-badge&logo=swift&logoColor=white)
+  ![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)
+  ![JavaScript](https://img.shields.io/badge/JavaScript-323330?style=for-the-badge&logo=javascript&logoColor=F7DF1E)
+  ![CSS](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white)
+  ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+  ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+</div>
+
+
+## Leadership Roles
+
+-   **Executive Committee (Treasurer)**
+    -   SIT Rock Climbing Club (2025-2026)
+-   **Subcommittee Member**
+    -   *Singapore Polytechnic Rotaract Club (2021-2023)*
+-   **Student Council Member**
+    -   *ITE College Central (2018-2020)*
+-   **Mentor Leader**
+    -   *Care Corner Singapore (2014-2019)*
+
+
+
+<hr>
