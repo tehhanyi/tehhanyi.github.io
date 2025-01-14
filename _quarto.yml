@@ -1,6 +1,6 @@
 project:
   type: website
-  output-dir: doc
+  output-dir: docs
 
 format:
   html:
@@ -13,9 +13,10 @@ format:
 
 title: "Teh Han Yi Personal Website"
 author: "Teh Han Yi"
-description: "An aspiring developer and data scientist."
+description: "An aspiring full-stack developer."
 
 website:
+  favicon: images/logo.png
   navbar:
     title: "Han Yi's Personal Website"
     left:
