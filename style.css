@@ -842,7 +842,7 @@
       background: var(--dim);
       flex-shrink: 0;
     }
-    .sdot.live { background: var(--green); }
+    .sdot.live { background: #39ff14; }
 
     .exp-panel { padding: 26px 32px; display: none; }
     .exp-panel.on { display: block; }
