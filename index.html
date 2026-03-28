@@ -87,13 +87,14 @@
 
   <!-- ▸ ABOUT ─────────────────────────────── -->
   <section class="slide" id="about" data-i="1">
-    <!-- Consistent section header -->
     <div class="sec-head">
       <div class="sec-tag anim">SECTION//01</div>
       <div class="sec-title anim">ABOUT</div>
     </div>
 
     <div class="about-inner">
+
+      <!-- Left: photo frame -->
       <div class="about-frame anim">
         <div class="about-frame-bg">
           <img class="about-photo" src="images/pic.jpg" alt="Portrait photo">
@@ -101,19 +102,128 @@
         <div class="about-uid">UID: 270901-HARLEY</div>
       </div>
 
-      <div class="about-copy">
-        <p class="about-bio anim">
-          An <strong>Analog Futurist</strong> crafting digital instruments.<br>
-          Merging tactile precision with modern web architecture<br>
-          to build experiences that endure.
-        </p>
+      <!-- Right: Pip-Boy panel + CTA -->
+      <div class="about-right anim">
+      <div class="pip-panel">
 
-        <button class="about-btn anim" type="button" onclick="window.location.href='mailto:hvnyiteh@gmail.com'" aria-label="Email Harley">
-          <span class="about-btn-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="svg-icon" style="width: 20px;height: 20px;vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1"><path d="M874.666667 375.189333V746.666667a64 64 0 0 1-64 64H213.333333a64 64 0 0 1-64-64V375.189333l266.090667 225.6a149.333333 149.333333 0 0 0 193.152 0L874.666667 375.189333zM810.666667 213.333333a64.789333 64.789333 0 0 1 22.826666 4.181334 63.616 63.616 0 0 1 26.794667 19.413333 64.32 64.32 0 0 1 9.344 15.466667c2.773333 6.570667 4.48 13.696 4.906667 21.184L874.666667 277.333333v21.333334L553.536 572.586667a64 64 0 0 1-79.893333 2.538666l-3.178667-2.56L149.333333 298.666667v-21.333334a63.786667 63.786667 0 0 1 35.136-57.130666A63.872 63.872 0 0 1 213.333333 213.333333h597.333334z"/></svg></span>
-          <span>INITIALISE CONNECTION</span>
-        </button>
+        <!-- Pip-Boy top nav bar -->
+        <div class="pip-topbar">
+          <button class="pip-tab on" data-tab="bio"       onclick="pipSwitch('bio')">BIO</button>
+          <button class="pip-tab"    data-tab="skills"    onclick="pipSwitch('skills')">SKILLS</button>
+          <button class="pip-tab"    data-tab="stats"     onclick="pipSwitch('stats')">STATS</button>
+          <button class="pip-tab"    data-tab="interests" onclick="pipSwitch('interests')">INTERESTS</button>
+        </div>
+        <div class="pip-subbar" id="pip-subbar">BIO // SUBJECT_DATA</div>
+
+        <!-- ── BIO ── -->
+        <div class="pip-content on" id="pip-bio">
+          <p class="about-bio">
+            An <strong>Analog Futurist</strong> crafting digital instruments.
+            Merging tactile precision with modern web architecture
+            to build experiences that endure.
+          </p>
+        </div>
+
+        <!-- ── SKILLS ── -->
+        <div class="pip-content" id="pip-skills">
+          <div class="pip-skill-cat">
+            <div class="pip-cat-label">FRONTEND</div>
+            <div class="pip-badges">
+              <span class="pip-badge">REACT</span>
+              <span class="pip-badge">NEXT.JS</span>
+              <span class="pip-badge">TYPESCRIPT</span>
+              <span class="pip-badge">JAVASCRIPT</span>
+              <span class="pip-badge">HTML / CSS</span>
+              <span class="pip-badge">TAILWIND CSS</span>
+            </div>
+          </div>
+          <div class="pip-skill-cat">
+            <div class="pip-cat-label">MOBILE</div>
+            <div class="pip-badges">
+              <span class="pip-badge">REACT NATIVE</span>
+              <span class="pip-badge">EXPO</span>
+            </div>
+          </div>
+          <div class="pip-skill-cat">
+            <div class="pip-cat-label">TOOLS</div>
+            <div class="pip-badges">
+              <span class="pip-badge">GIT</span>
+              <span class="pip-badge">FIGMA</span>
+              <span class="pip-badge">VS CODE</span>
+              <span class="pip-badge">SUPABASE</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── STATS ── -->
+        <div class="pip-content" id="pip-stats">
+          <div class="pip-stat-row">
+            <span class="pip-stat-lbl">FRONTEND DEV</span>
+            <div class="pip-stat-track"><div class="pip-stat-fill" data-w="90"></div></div>
+            <span class="pip-stat-val">90</span>
+          </div>
+          <div class="pip-stat-row">
+            <span class="pip-stat-lbl">MOBILE DEV</span>
+            <div class="pip-stat-track"><div class="pip-stat-fill" data-w="78"></div></div>
+            <span class="pip-stat-val">78</span>
+          </div>
+          <div class="pip-stat-row">
+            <span class="pip-stat-lbl">UI / UX DESIGN</span>
+            <div class="pip-stat-track"><div class="pip-stat-fill" data-w="72"></div></div>
+            <span class="pip-stat-val">72</span>
+          </div>
+          <div class="pip-stat-row">
+            <span class="pip-stat-lbl">BACKEND / API</span>
+            <div class="pip-stat-track"><div class="pip-stat-fill" data-w="55"></div></div>
+            <span class="pip-stat-val">55</span>
+          </div>
+          <div class="pip-stat-row">
+            <span class="pip-stat-lbl">PROBLEM SOLVING</span>
+            <div class="pip-stat-track"><div class="pip-stat-fill" data-w="85"></div></div>
+            <span class="pip-stat-val">85</span>
+          </div>
+          <div class="pip-stat-row">
+            <span class="pip-stat-lbl">SYSTEM DESIGN</span>
+            <div class="pip-stat-track"><div class="pip-stat-fill" data-w="62"></div></div>
+            <span class="pip-stat-val">62</span>
+          </div>
+        </div>
+
+        <!-- ── INTERESTS ── -->
+        <div class="pip-content" id="pip-interests">
+          <div class="int-grid">
+            <div class="int-card">
+              <div class="int-icon">⌨</div>
+              <div class="int-name">TECH</div>
+              <div class="int-sub">Digital tools &amp; emerging technologies</div>
+            </div>
+            <div class="int-card">
+              <div class="int-icon">◈</div>
+              <div class="int-name">CALISTHENICS</div>
+              <div class="int-sub">Bodyweight training &amp; movement</div>
+            </div>
+            <div class="int-card">
+              <div class="int-icon">▲</div>
+              <div class="int-name">ROCK CLIMBING</div>
+              <div class="int-sub">Bouldering &amp; lead climbing</div>
+            </div>
+            <div class="int-card">
+              <div class="int-icon">◉</div>
+              <div class="int-name">TRAVEL</div>
+              <div class="int-sub">Exploring new cultures &amp; places</div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end pip-panel -->
+      <button class="about-btn" type="button" onclick="window.location.href='mailto:hvnyiteh@gmail.com'" aria-label="Email Harley">
+        <span class="about-btn-icon" aria-hidden="true">
+          < xmlns="http://www.w3.org/2000/svg" style="width:18px;height:18px;vertical-align:middle;fill:currentColor;overflow:hidden;" viewBox="0 0 1024 1024"><path d="M874.666667 375.189333V746.666667a64 64 0 0 1-64 64H213.333333a64 64 0 0 1-64-64V375.189333l266.090667 225.6a149.333333 149.333333 0 0 0 193.152 0L874.666667 375.189333zM810.666667 213.333333a64.789333 64.789333 0 0 1 22.826666 4.181334 63.616 63.616 0 0 1 26.794667 19.413333 64.32 64.32 0 0 1 9.344 15.466667c2.773333 6.570667 4.48 13.696 4.906667 21.184L874.666667 277.333333v21.333334L553.536 572.586667a64 64 0 0 1-79.893333 2.538666l-3.178667-2.56L149.333333 298.666667v-21.333334a63.786667 63.786667 0 0 1 35.136-57.130666A63.872 63.872 0 0 1 213.333333 213.333333h597.333334z"/></svg>
+        </span>
+        <span>INITIALISE CONNECTION</span>
+      </button>
       </div>
-    </div>
+    </div><!-- end about-inner -->
   </section>
 
   <!-- ▸ EXPERIENCE ─────────────────────────── -->
@@ -332,38 +442,48 @@
     },
   ];
 
+  function buildPanelHtml(item) {
+    const objectivesHtml = item.objectives
+      .map((objective, objectiveIdx) => `
+        <div class="exp-obj"><div class="exp-obj-n">${String(objectiveIdx + 1).padStart(2, '0')}</div><div class="exp-obj-t">${objective}</div></div>
+      `).join('');
+    const tagsHtml = item.tags.map(tag => `<span class="exp-tag">${tag}</span>`).join('');
+    return `
+      <div class="exp-dep-lbl">EXPERIENCE_PERIOD</div>
+      <div class="exp-period">${item.period}</div>
+      <div class="exp-accent"></div>
+      <div class="exp-obj-lbl">CORE_OBJECTIVES</div>
+      ${objectivesHtml}
+      <div class="exp-tags">${tagsHtml}</div>
+    `;
+  }
+
   function renderExperience() {
     const experienceGrid = document.getElementById('experience-grid');
     if (!experienceGrid) return;
 
     const sidebarHtml = experience.map((item, idx) => `
       <div class="exp-job${idx === 0 ? ' on' : ''}" onclick="expSwitch(${idx})">
-        <div class="exp-job-tag">${item.jobTag}</div>
-        <div class="exp-job-name">${item.jobName}</div>
-        <div class="exp-job-st"><span class="sdot${item.statusLive ? ' live' : ''}"></span>${item.statusText}</div>
+        <div class="exp-job-header">
+          <div>
+            <div class="exp-job-tag">${item.jobTag}</div>
+            <div class="exp-job-name">${item.jobName}</div>
+            <div class="exp-job-st"><span class="sdot${item.statusLive ? ' live' : ''}"></span>${item.statusText}</div>
+            <div class="exp-job-period">${item.period}</div>
+          </div>
+          <div class="exp-job-chevron">▾</div>
+        </div>
+        <div class="exp-acc-body">
+          <div class="exp-acc-inner">${buildPanelHtml(item)}</div>
+        </div>
       </div>
     `).join('');
 
-    const panelsHtml = experience.map((item, idx) => {
-      const objectivesHtml = item.objectives
-        .map((objective, objectiveIdx) => `
-          <div class="exp-obj"><div class="exp-obj-n">${String(objectiveIdx + 1).padStart(2, '0')}</div><div class="exp-obj-t">${objective}</div></div>
-        `)
-        .join('');
-
-      const tagsHtml = item.tags.map(tag => `<span class="exp-tag">${tag}</span>`).join('');
-
-      return `
-        <div class="exp-panel${idx === 0 ? ' on' : ''}" id="ep${idx}">
-          <div class="exp-dep-lbl">EXPERIENCE_PERIOD</div>
-          <div class="exp-period">${item.period}</div>
-          <div class="exp-accent"></div>
-          <div class="exp-obj-lbl">CORE_OBJECTIVES</div>
-          ${objectivesHtml}
-          <div class="exp-tags">${tagsHtml}</div>
-        </div>
-      `;
-    }).join('');
+    const panelsHtml = experience.map((item, idx) => `
+      <div class="exp-panel${idx === 0 ? ' on' : ''}" id="ep${idx}">
+        ${buildPanelHtml(item)}
+      </div>
+    `).join('');
 
     experienceGrid.innerHTML = `<div class="exp-sidebar">${sidebarHtml}</div>${panelsHtml}`;
 
@@ -459,9 +579,50 @@
 
   // Experience job switcher
   function expSwitch(idx) {
-    document.querySelectorAll('.exp-job').forEach((j,i)   => j.classList.toggle('on', i === idx));
-    document.querySelectorAll('.exp-panel').forEach((p,i) => p.classList.toggle('on', i === idx));
+    const isMobile = window.innerWidth <= 900;
+    if (isMobile) {
+      document.querySelectorAll('.exp-job').forEach((j, i) => {
+        if (i === idx) { j.classList.toggle('acc-open'); }
+        else { j.classList.remove('acc-open'); }
+      });
+    } else {
+      document.querySelectorAll('.exp-job').forEach((j,i)   => j.classList.toggle('on', i === idx));
+      document.querySelectorAll('.exp-panel').forEach((p,i) => p.classList.toggle('on', i === idx));
+    }
   }
+
+  // Pip-Boy tab switcher
+  const pipSubLabels = {
+    bio:       'BIO // SUBJECT_DATA',
+    skills:    'SKILLS // TECH_STACK',
+    stats:     'STATS // ATTRIBUTE_SCORES',
+    interests: 'INTERESTS // PERSONAL_LOG',
+  };
+
+  function pipSwitch(tab) {
+    document.querySelectorAll('.pip-tab').forEach(t => t.classList.toggle('on', t.dataset.tab === tab));
+    document.querySelectorAll('.pip-content').forEach(c => c.classList.toggle('on', c.id === 'pip-' + tab));
+    document.getElementById('pip-subbar').textContent = pipSubLabels[tab] || '';
+    if (tab === 'stats') animateStatBars();
+  }
+
+  function animateStatBars() {
+    document.querySelectorAll('.pip-stat-fill').forEach(bar => {
+      const w = bar.dataset.w;
+      bar.style.width = '0%';
+      requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.width = w + '%'; }));
+    });
+  }
+
+  const aboutObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const activeTab = document.querySelector('.pip-tab.on')?.dataset.tab;
+        if (activeTab === 'stats') animateStatBars();
+      }
+    });
+  }, { root: sc, threshold: 0.5 });
+  aboutObs.observe(document.getElementById('about'));
 </script>
 </body>
 </html>
