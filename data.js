@@ -19,9 +19,13 @@ const skills = [
     category: 'BACKEND / DATABASE',
     items: ['NODE.JS', 'MYSQL', 'POSTGRESQL', 'SUPABASE', 'FIREBASE'],
   },
+  {
+    category: 'DEVOPS',
+    items: ['DOCKER', 'KUBERNETES', 'AWS', 'AZURE', 'GITHUB ACTIONS'],
+  },
   { 
     category: 'TOOLS',
-    items: ['GIT', 'VS CODE', 'INTELLIJ', 'CLAUDE CODE', 'JIRA', 'CONFLUENCE', 'NOTION'],
+    items: ['GIT', 'VS CODE', 'XCODE', 'ANDROID STUDIO', 'INTELLIJ', 'CLAUDE CODE', 'JIRA', 'CONFLUENCE', 'NOTION', 'POSTMAN'],
   },
   {
     category: 'SOFT SKILLS',
