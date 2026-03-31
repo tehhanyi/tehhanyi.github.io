@@ -219,9 +219,15 @@
         <div class="exp-obj"><div class="exp-obj-n">${String(objectiveIdx + 1).padStart(2, '0')}</div><div class="exp-obj-t">${objective}</div></div>
       `).join('');
     const tagsHtml = item.tags.map(tag => `<span class="exp-tag">${tag}</span>`).join('');
+    const logoHtml = item.logo ? `<img class="exp-logo" src="${item.logo}" alt="${item.jobName} logo">` : '';
     return `
-      <div class="exp-dep-lbl">EXPERIENCE_PERIOD</div>
-      <div class="exp-period">${item.period}</div>
+      <div class="exp-header">
+        <div class="exp-header-left">
+          <div class="exp-dep-lbl">EXPERIENCE_PERIOD</div>
+          <div class="exp-period">${item.period}</div>
+        </div>
+        ${logoHtml ? `<div class="exp-header-right">${logoHtml}</div>` : ''}
+      </div>
       <div class="exp-accent"></div>
       <div class="exp-obj-lbl">CORE_OBJECTIVES</div>
       ${objectivesHtml}

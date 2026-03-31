@@ -759,6 +759,22 @@
     }
     .exp-panel.on { display: block; }
 
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 14px;
+    }
+
+    .exp-header-left {
+      flex: 1;
+    }
+
+    .exp-header-right {
+      flex-shrink: 0;
+    }
+
     .exp-dep-lbl {
       font-family: var(--mono);
       font-size: 8px;
@@ -772,7 +788,19 @@
       font-size: 36px;
       letter-spacing: 0.02em;
       line-height: 1;
-      margin-bottom: 14px;
+      margin-bottom: 0;
+    }
+
+    .exp-logo {
+      max-width: 100px;
+      max-height: 100px;
+      height: auto;
+      width: auto;
+      object-fit: contain;
+      opacity: 0.9;
+      border: 1px solid var(--border);
+      padding: 4px;
+      background: rgba(255,255,255,0.02);
     }
 
     .exp-accent {
