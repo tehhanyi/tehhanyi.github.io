@@ -7,6 +7,13 @@
   <link rel="icon" type="image/png" href="images/logo.png">
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&family=Barlow:wght@300;400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HDSXF17WGB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-HDSXF17WGB');
+  </script>
   <script src="data.js"></script>
 </head>
 <body>
@@ -178,6 +185,26 @@
   const rnavMeta= document.getElementById('rnav-meta');
 
   let cur = 0;
+  const sectionNames = ['hero', 'about', 'experience', 'projects'];
+  let lastTrackedSection = null;
+
+  function trackEvent(eventName, params = {}) {
+    if (typeof gtag === 'function') {
+      gtag('event', eventName, params);
+    }
+  }
+
+  function trackSectionView(idx, triggerType = 'scroll') {
+    const sectionName = sectionNames[idx] || `section_${idx}`;
+    if (lastTrackedSection === sectionName) return;
+
+    lastTrackedSection = sectionName;
+    trackEvent('section_view', {
+      section_name: sectionName,
+      section_index: idx + 1,
+      trigger_type: triggerType,
+    });
+  }
 
   const experienceCount = experience.length;
   const projectCount = projects.length;
@@ -393,7 +420,7 @@
     });
   }
 
-  function updateUI(idx) {
+  function updateUI(idx, triggerType = 'scroll') {
     cur = idx;
     const d = data[idx];
 
@@ -412,13 +439,15 @@
     slides.forEach((s, i) => {
       s.classList.toggle('on', i === idx);
     });
+
+    trackSectionView(idx, triggerType);
   }
 
   function goTo(idx) {
     const safeIdx = Math.max(0, Math.min(idx, slides.length - 1));
     const targetTop = slides[safeIdx].offsetTop;
     const maxTop = sc.scrollHeight - sc.clientHeight;
-    updateUI(safeIdx);
+    updateUI(safeIdx, 'navigation');
     sc.scrollTo({ top: Math.min(targetTop, maxTop), behavior: 'smooth' });
   }
 
@@ -426,19 +455,111 @@
   const obs = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (e.isIntersecting && e.intersectionRatio > 0.5) {
-        updateUI(parseInt(e.target.dataset.i));
+        updateUI(parseInt(e.target.dataset.i), 'scroll');
       }
     });
   }, { root: sc, threshold: 0.5 });
 
+  function setupAnalyticsListeners() {
+    const socialDock = document.getElementById('social-dock');
+    const socialIntentTracked = new Set();
+
+    const heroButton = document.querySelector('.hero-btn');
+    heroButton?.addEventListener('click', () => {
+      trackEvent('cta_click', {
+        cta_name: 'view_portfolio',
+        section_name: 'hero',
+      });
+    });
+
+    const aboutButton = document.querySelector('.about-btn');
+    aboutButton?.addEventListener('click', () => {
+      trackEvent('cta_click', {
+        cta_name: 'initialise_connection',
+        section_name: 'about',
+      });
+    });
+
+    if (socialDock) {
+      const dockObs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          trackEvent('social_dock_view', {
+            location: 'bottom_right',
+            visible_ratio: Number(entry.intersectionRatio.toFixed(2)),
+          });
+          dockObs.disconnect();
+        });
+      }, { threshold: 0.6 });
+
+      dockObs.observe(socialDock);
+    }
+
+    document.querySelectorAll('#social-dock .social-link').forEach(link => {
+      const network = link.getAttribute('aria-label') || 'unknown';
+
+      const trackSocialIntent = (interactionType) => {
+        const key = `${network}:${interactionType}`;
+        if (socialIntentTracked.has(key)) return;
+        socialIntentTracked.add(key);
+        trackEvent('social_intent', {
+          social_network: network,
+          interaction_type: interactionType,
+        });
+      };
+
+      link.addEventListener('mouseenter', () => trackSocialIntent('hover'));
+      link.addEventListener('focus', () => trackSocialIntent('focus'));
+      link.addEventListener('touchstart', () => trackSocialIntent('touch'), { passive: true });
+
+      link.addEventListener('click', () => {
+        trackEvent('social_click', {
+          social_network: network,
+          link_url: link.href,
+        });
+      });
+    });
+
+    document.querySelectorAll('.rnav-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const idx = Number(item.dataset.s) || 0;
+        trackEvent('section_nav_click', {
+          target_section: sectionNames[idx] || `section_${idx}`,
+          section_index: idx + 1,
+        });
+      });
+    });
+
+    document.querySelectorAll('.pip-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        trackEvent('about_tab_click', {
+          tab_name: tab.dataset.tab || 'unknown',
+        });
+      });
+    });
+
+    document.addEventListener('click', e => {
+      const projectLink = e.target.closest('.proj-link');
+      if (!projectLink) return;
+
+      const card = projectLink.closest('.proj-card');
+      const projectTitle = card?.querySelector('.proj-title')?.textContent?.trim() || 'unknown';
+      trackEvent('project_click', {
+        project_title: projectTitle,
+        link_url: projectLink.href,
+      });
+    });
+  }
+
   renderExperience();
   renderProjects();
   renderAbout();
+  setupAnalyticsListeners();
 
   slides.forEach(s => obs.observe(s));
 
   // Init
-  updateUI(0);
+  updateUI(0, 'init');
 
   // Keyboard nav
   document.addEventListener('keydown', e => {
