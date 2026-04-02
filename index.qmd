@@ -1,9 +1,0 @@
-# Homepage
-
-Welcome to my personal website! I am **Teh Han Yi**, a passionate and innovative professional specializing in Applied Computing with a focus on Fintech. With a background in mobile app development, hackathons, and leadership roles, I aim to leverage technology to create impactful solutions. Explore my website to learn more about me, my projects, and my journey.
-
-### Follow me on my socials
-[![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white){width=80px}](https://github.com/tehhanyi)
-[![LinkedIn](https://img.shields.io/badge/linkedin-%230077B5.svg?style=for-the-badge&logo=linkedin&logoColor=white){width=80px}](https://www.linkedin.com/in/tehhanyi/)
-
-<hr>
