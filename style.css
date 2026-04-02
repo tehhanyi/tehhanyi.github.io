@@ -929,10 +929,80 @@
     .proj-img-inner {
       width: 100%;
       height: 100%;
-      border: 1px dashed rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.14);
       display: grid;
       place-items: center;
-      background: rgba(255,255,255,0.015);
+      background:
+        radial-gradient(circle at 16% 14%, rgba(0, 183, 255, 0.2), transparent 45%),
+        linear-gradient(160deg, rgba(0, 10, 40, 0.9), rgba(0, 3, 18, 0.95));
+      position: relative;
+      overflow: hidden;
+    }
+
+    .proj-img-inner::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 2, 12, 0.72) 0%, rgba(0, 2, 12, 0.2) 35%, rgba(0, 2, 12, 0.05) 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .proj-preview-img,
+    .proj-preview-fallback,
+    .proj-preview-host {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      z-index: 1;
+    }
+
+    .proj-preview-img {
+      object-fit: cover;
+      object-position: top center;
+      filter: saturate(0.78) contrast(1.06) brightness(0.82);
+      transform: scale(1.02);
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+
+    .proj-card:hover .proj-preview-img {
+      transform: scale(1.07);
+      filter: saturate(0.88) contrast(1.08) brightness(0.88);
+    }
+
+    .proj-preview-fallback {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 8px;
+      background: linear-gradient(140deg, rgba(0, 183, 255, 0.08), rgba(0, 12, 38, 0.9));
+    }
+
+    .proj-preview-title {
+      font-family: var(--display);
+      font-size: 18px;
+      line-height: 1;
+      letter-spacing: 0.05em;
+      color: var(--green);
+    }
+
+    .proj-preview-desc {
+      font-family: var(--mono);
+      font-size: 10px;
+      line-height: 1.5;
+      letter-spacing: 0.03em;
+      color: rgba(255,255,255,0.72);
+    }
+
+    .proj-preview-host {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.7);
     }
 
     .proj-img-ph {

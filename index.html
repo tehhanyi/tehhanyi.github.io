@@ -81,7 +81,7 @@
         <span class="hw hw2 g">harley's</span>
         <span class="hw hw3">here</span>
       </div>
-      <p class="hero-sub">FRONTEND WEB &amp; MOBILE DEVELOPER</p>
+      <p class="hero-sub">WEB &amp; MOBILE FRONTEND DEVELOPER</p>
       <button class="hero-btn" onclick="goTo(1)"><span>VIEW PORTFOLIO</span></button>
     </div>
   </section>
@@ -280,28 +280,6 @@
     }
   }
 
-  function renderProjects() {
-    const projectsGrid = document.getElementById('projects-grid');
-    if (!projectsGrid) return;
-
-    projectsGrid.innerHTML = projects.map(project => `
-      <div class="proj-card">
-        <div class="proj-card-top">
-          <span class="proj-idx">${project.idx} // ${project.code}</span>
-          <span class="proj-ico">${project.icon}</span>
-        </div>
-        <div class="proj-img-wrap">
-          <div class="proj-img-inner"><div class="proj-img-ph">[ PROJECT IMAGE ]</div></div>
-        </div>
-        <div class="proj-body">
-          <div class="proj-title">${project.title}</div>
-          <div class="proj-desc">${project.description}</div>
-          <span class="proj-link">${project.cta}</span>
-        </div>
-      </div>
-    `).join('');
-  }
-
   function renderAbout() {
     const bioHtml = `<p class="about-bio">${bio.text}</p>`;
     const skillsHtml = skills.map(skill => `
@@ -341,6 +319,21 @@
     const projectsGrid = document.getElementById('projects-grid');
     if (!projectsGrid) return;
 
+    const escapeHtml = (value = '') => String(value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/\"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+
+    const hostFromUrl = (url) => {
+      try {
+        return new URL(url).hostname.replace(/^www\./, '');
+      } catch {
+        return url;
+      }
+    };
+
     projectsGrid.innerHTML = projects.map(project => `
       <div class="proj-card">
         <div class="proj-card-top">
@@ -348,15 +341,56 @@
           <span class="proj-ico">${project.icon}</span>
         </div>
         <div class="proj-img-wrap">
-          <div class="proj-img-inner"><div class="proj-img-ph">[ PROJECT IMAGE ]</div></div>
+          <div class="proj-img-inner proj-meta-load" data-link="${project.link}">
+            <div class="proj-img-ph">[ LOADING METADATA ]</div>
+          </div>
         </div>
         <div class="proj-body">
           <div class="proj-title">${project.title}</div>
           <div class="proj-desc">${project.description}</div>
-          <span class="proj-link">${project.cta}</span>
+          <a href="${project.link}" target="_blank" rel="noopener noreferrer" class="proj-link">${project.cta}</a>
         </div>
       </div>
     `).join('');
+
+    // Fetch link previews from microlink.io
+    document.querySelectorAll('.proj-meta-load').forEach((el, idx) => {
+      const link = el.dataset.link;
+      const host = hostFromUrl(link);
+
+      const renderHostFallback = () => {
+        el.innerHTML = `<div class="proj-preview-host">[ ${escapeHtml(host)} ]</div>`;
+      };
+
+      const timeoutId = setTimeout(() => {
+        if (el.innerHTML.includes('LOADING')) {
+          renderHostFallback();
+        }
+      }, 8000);
+
+      fetch(`https://api.microlink.io/?url=${encodeURIComponent(link)}`)
+        .then(res => res.json())
+        .then(data => {
+          clearTimeout(timeoutId);
+          if (data.data) {
+            const { title, description, image } = data.data;
+            const imgUrl = image?.url || '';
+            el.innerHTML = imgUrl 
+              ? `<img class="proj-preview-img" src="${imgUrl}" alt="Preview of ${escapeHtml(title || host)}" loading="lazy" referrerpolicy="no-referrer">`
+              : `<div class="proj-preview-fallback">
+                  <div class="proj-preview-title">${escapeHtml(title || host)}</div>
+                  <div class="proj-preview-desc">${escapeHtml(description || link)}</div>
+                </div>`;
+          } else {
+            renderHostFallback();
+          }
+        })
+        .catch(err => {
+          clearTimeout(timeoutId);
+          console.warn(`Failed to load preview for ${link}:`, err);
+          renderHostFallback();
+        });
+    });
   }
 
   function updateUI(idx) {
