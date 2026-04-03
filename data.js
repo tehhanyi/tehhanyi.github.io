@@ -1,19 +1,19 @@
 const bio = {
-  text: 'A <strong>Frontend & Mobile Developer</strong> who believes great software is felt, not just used. I craft interfaces where precision meets purpose; bridging web and mobile with a sharp eye for <strong>UI/UX</strong> and a drive to build things that actually matter.<br><br>Since 2018, my journey has evolved from foundational C programming through an expanding toolkit of languages and frameworks to craft solutions that make a difference.',
+  text: 'A <strong>Frontend Developer</strong> who believes great applications are felt, not just used. I craft interfaces where precision meets purpose; bridging web and mobile with a sharp eye for <strong>UI/UX</strong> and a drive to build things that actually matter.<br><br>Since 2018, my journey has evolved from C++ to an expanding toolkit of languages and frameworks to craft solutions that make a difference.',
 };
 
 const skills = [
   {
     category: 'WEBSITE',
-    items: ['REACT', 'NEXT.JS', 'TYPESCRIPT', 'JAVASCRIPT', 'HTML / CSS', 'VERCEL'],
+    items: ['REACTJS', 'NEXT.JS', 'TYPESCRIPT', 'JAVASCRIPT', 'HTML / CSS', 'PHP'],
   },
   {
     category: 'MOBILE',
-    items: ['REACT NATIVE', 'FLUTTER', 'SWIFT', 'KOTLIN', 'JAVA', 'iOS', 'ANDROID'],
+    items: ['FLUTTER', 'REACT NATIVE', 'SWIFT', 'KOTLIN', 'JAVA', 'iOS', 'ANDROID'],
   },
   {
     category: 'UI / UX',
-    items: ['FIGMA', 'GOOGLE STITCH', 'ADOBE XD', 'MARVEL'],
+    items: ['FIGMA', 'GOOGLE STITCH', 'CANVA', 'MARVEL'],
   },
   {
     category: 'BACKEND / DATABASE',
@@ -21,11 +21,15 @@ const skills = [
   },
   {
     category: 'DEVOPS',
-    items: ['DOCKER', 'KUBERNETES', 'AWS', 'AZURE', 'GITHUB ACTIONS'],
+    items: ['DOCKER', 'AWS', 'AZURE', 'GITHUB ACTIONS', 'VERCEL', 'RENDER'],
   },
   { 
     category: 'TOOLS',
-    items: ['GIT', 'VS CODE', 'XCODE', 'ANDROID STUDIO', 'INTELLIJ', 'CLAUDE CODE', 'JIRA', 'CONFLUENCE', 'NOTION', 'POSTMAN'],
+    items: ['GIT', 'CLAUDE CODE', 'JIRA', 'CONFLUENCE', 'NOTION', 'POSTMAN'],
+  },
+  {
+    category: 'IDE',
+    items: ['VS CODE', 'XCODE', 'ANDROID STUDIO', 'INTELLIJ'],
   },
   {
     category: 'SOFT SKILLS',
