@@ -136,7 +136,7 @@ const experience = [
 ];
 
 const projects = [
-    {
+  {
     idx: '2026',
     code: 'ALTORIA',
     icon: '→',
@@ -167,10 +167,10 @@ const projects = [
     idx: '2025',
     code: 'BRAINROT AUTOMATOR',
     icon: '→',
-    title: 'Brainrot videos Automator',
-    description: 'Automatically process YouTube videos into TikTok-style vertical clips with captions and thumbnails.',
+    title: 'Brainrot Autoclipper Web App',
+    description: 'Brainrot Vids Automator is a free web tool that turns any YouTube video into ready-to-post TikTok/Shorts clips. Paste a YouTube link, set your clip length, and it automatically downloads the video, splits it into parts, adds a blurred cinematic background, overlays your title and part number in Minecraft-style text, and generates thumbnails.',
     cta: 'VIEW_PROJECT →',
-    link: 'https://github.com/tehhanyi/Brainrot-vids-automator',
+    link: 'https://harleys.dev/Brainrot-vids-automator/',
   },
   {
     idx: '2025',
@@ -178,15 +178,24 @@ const projects = [
     icon: '→',
     title: 'CodeLine Recall Telegram Bot',
     description: "Project for Alibaba Cloud Singapore AI Hackathon 2025. Codeline Recall is a smart Telegram bot that helps you search through chat history like magiclly finding the exact message you need in seconds. Powered by vector search and LLMs, it understands your queries and retrieves relevant messages with lightning speed.",
-    cta: 'VIEW_PROJECT →',
+    cta: 'VIEW_SOURCE →',
     link: 'https://github.com/tehhanyi/codeline-4-',
+  },
+  {
+    idx: '2025',
+    code: 'GOLD & SILVER UPDATES',
+    icon: '→',
+    title: 'Daily Gold & Silver Updates Telegram Channel',
+    description: 'A scheduled Telegram bot that posts daily gold and silver price updates for Singapore. It automates the full flow: fetches the latest prices, formats the update, and publishes it to the channel every day.',
+    cta: 'VIEW_CHANNEL →',
+    link: 'https://t.me/sggoldupdates',
   },
   {
     idx: '2024',
     code: 'PANDAI TRADES',
     icon: '→',
     title: 'Pandai Trades Mobile App',
-    description: 'A flutter mobile app for Varsity Hackathon 2024.',
+    description: 'A Flutter mobile app built for Varsity Hackathon 2024. Dedicated to youths and young working adult to learn about the capital market one swipe at a time.',
     cta: 'VIEW_SOURCE →',
     link: 'https://github.com/tehhanyi/pandai-trades',
   },
