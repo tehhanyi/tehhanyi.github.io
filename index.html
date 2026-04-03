@@ -363,19 +363,21 @@
 
     projectsGrid.innerHTML = projects.map(project => `
       <div class="proj-card">
-        <div class="proj-card-top">
-          <span class="proj-idx">${project.idx} // ${project.code}</span>
-          <span class="proj-ico">${project.icon}</span>
-        </div>
-        <div class="proj-img-wrap">
-          <div class="proj-img-inner proj-meta-load" data-link="${project.link}">
-            <div class="proj-img-ph">[ LOADING METADATA ]</div>
+        <a href="${project.link}" target="_blank" rel="noopener noreferrer" class="proj-hero-link proj-project-link" aria-label="Open ${escapeHtml(project.title)}">
+          <div class="proj-card-top">
+            <span class="proj-idx">${project.idx} // ${project.code}</span>
+            <span class="proj-ico">${project.icon}</span>
           </div>
-        </div>
+          <div class="proj-img-wrap">
+            <div class="proj-img-inner proj-meta-load" data-link="${project.link}">
+              <div class="proj-img-ph">[ LOADING METADATA ]</div>
+            </div>
+          </div>
+        </a>
         <div class="proj-body">
           <div class="proj-title">${project.title}</div>
           <div class="proj-desc">${project.description}</div>
-          <a href="${project.link}" target="_blank" rel="noopener noreferrer" class="proj-link">${project.cta}</a>
+          <a href="${project.link}" target="_blank" rel="noopener noreferrer" class="proj-link proj-project-link">${project.cta}</a>
         </div>
       </div>
     `).join('');
@@ -539,7 +541,7 @@
     });
 
     document.addEventListener('click', e => {
-      const projectLink = e.target.closest('.proj-link');
+      const projectLink = e.target.closest('.proj-project-link');
       if (!projectLink) return;
 
       const card = projectLink.closest('.proj-card');
