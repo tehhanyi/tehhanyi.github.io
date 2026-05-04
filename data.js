@@ -147,7 +147,7 @@ const projects = [
     title: 'Altoria Marketing Website',
     description: 'On going...',
     cta: 'VIEW_PROJECT →',
-    link: 'https://tehhanyi.github.io/altoria-marketing/mockup_v1.html',
+    link: 'https://tehhanyi.github.io/altoria-marketing/mockup_v2.html',
   },
   {
     idx: '2026',
