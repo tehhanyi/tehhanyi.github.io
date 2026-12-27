@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>harley's web portfolio</title>
+  <title>harley's portfolio| Fintech, digitalisation and automation</title>
+  <meta name="description" content="Harley Teh Han Yi is a FinTech graduate in Singapore working across business analysis, digitalisation and automation.">
+  <meta property="og:title" content="Harley Teh Han Yi">
+  <meta property="og:description" content="FinTech graduate in Singapore working across business analysis, digitalisation and automation.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://harleys.dev/">
+  <meta property="og:image" content="https://harleys.dev/images/logo.png">
   <link rel="icon" type="image/png" href="images/logo.png">
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&family=Barlow:wght@300;400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
@@ -22,8 +28,8 @@
 <div id="overlay">
 
   <div id="tl">
-    <div id="tl1">SUBJECT ID // 270901-HARLEY</div>
-    <div id="tl2">LOCATION // UNKNOWN TERMINAL</div>
+    <div id="tl1">HARLEY TEH HAN YI</div>
+    <div id="tl2">LOCATION // SINGAPORE</div>
   </div>
 
   <div id="tr">
@@ -87,13 +93,14 @@
 
   <!-- ▸ HERO ─────────────────────────────── -->
   <section class="slide on" id="hero" data-i="0">
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
     <div class="hero-body">
       <div class="hero-title">
-        <span class="hw hw1">hi,</span>
-        <span class="hw hw2 g">harley's</span>
-        <span class="hw hw3">here</span>
+        <span class="hw hw1" data-text="hi,">hi,</span>
+        <span class="hw hw2 g" data-text="harley's">harley's</span>
+        <span class="hw hw3" data-text="here">here</span>
       </div>
-      <p class="hero-sub">WEB &amp; MOBILE FRONTEND DEVELOPER</p>
+      <p class="hero-sub">I TURN YOUR PROBLEMS INTO WORKING DIGITAL SOLUTIONS</p>
       <button class="hero-btn" onclick="goTo(1)"><span>VIEW PORTFOLIO</span></button>
       <button class="hero-btn" onclick="viewResume()"><span>VIEW RESUME</span></button>
     </div>
@@ -118,13 +125,15 @@
 
       <!-- Right: Pip-Boy panel + CTA -->
       <div class="about-right anim">
+      <div class="pip-device">
+      <span class="pip-screw s1"></span><span class="pip-screw s2"></span><span class="pip-screw s3"></span><span class="pip-screw s4"></span>
       <div class="pip-panel">
 
         <!-- Pip-Boy top nav bar -->
         <div class="pip-topbar">
           <button class="pip-tab on" data-tab="bio"       onclick="pipSwitch('bio')">BIO</button>
           <button class="pip-tab"    data-tab="skills"    onclick="pipSwitch('skills')">SKILLS</button>
-          <button class="pip-tab"    data-tab="stats"     onclick="pipSwitch('stats')">STATS</button>
+          <button class="pip-tab"    data-tab="education" onclick="pipSwitch('education')">EDUCATION</button>
           <button class="pip-tab"    data-tab="interests" onclick="pipSwitch('interests')">INTERESTS</button>
         </div>
         <div class="pip-subbar" id="pip-subbar">BIO // SUBJECT_DATA</div>
@@ -135,13 +144,29 @@
         <!-- ── SKILLS ── -->
         <div class="pip-content" id="pip-skills"></div>
 
-        <!-- ── STATS ── -->
-        <div class="pip-content" id="pip-stats"></div>
+        <!-- ── EDUCATION ── -->
+        <div class="pip-content" id="pip-education"></div>
 
         <!-- ── INTERESTS ── -->
         <div class="pip-content" id="pip-interests"></div>
 
+        <!-- ── STATUS BAR ── -->
+        <div class="pip-footer">
+          <span>SINGAPORE</span>
+          <span id="pip-date"></span>
+          <span id="pip-time"></span>
+          <span class="pip-footer-main">OPEN TO WORK</span>
+        </div>
+
       </div><!-- end pip-panel -->
+
+      <!-- Side controls: the dial steps through the tabs -->
+      <div class="pip-controls">
+        <span class="pip-lamp"></span>
+        <button class="pip-dial" id="pip-dial" onclick="pipStep(1)" aria-label="Next tab" title="Next tab"></button>
+        <span class="pip-vents"></span>
+      </div>
+      </div><!-- end pip-device -->
       </div>
     </div><!-- end about-inner -->
   </section>
@@ -214,7 +239,7 @@
       progress: 0,
       label:  '⊙ BOOT_SEQUENCE',
       tl1:    'SUBJECT ID // 270901-HARLEY',
-      tl2:    'LOCATION // UNKNOWN TERMINAL',
+      tl2:    'LOCATION // SINGAPORE',
       meta:   '00//HERO<br>LOG: LOADING...',
     },
     {
@@ -242,22 +267,27 @@
 
   function buildPanelHtml(item) {
     const objectivesHtml = item.objectives
-      .map((objective, objectiveIdx) => `
-        <div class="exp-obj"><div class="exp-obj-n">${String(objectiveIdx + 1).padStart(2, '0')}</div><div class="exp-obj-t">${objective}</div></div>
-      `).join('');
+      .map((objective, i) => `<li class="exp-obj" style="--i:${i}"><span class="exp-check"></span>${objective}</li>`)
+      .join('');
+    // Optional headline numbers, set per job in data.js
+    const highlightsHtml = (item.highlights || [])
+      .map(([value, label]) => `<div class="exp-stat"><b>${value}</b><span>${label}</span></div>`)
+      .join('');
     const tagsHtml = item.tags.map(tag => `<span class="exp-tag">${tag}</span>`).join('');
-    const logoHtml = item.logo ? `<img class="exp-logo" src="${item.logo}" alt="${item.jobName} logo">` : '';
+    // If a logo link stops working, the picture is removed instead of showing as broken
+    const logoHtml = item.logo ? `<img class="exp-logo" src="${item.logo}" alt="${item.companyName} logo" onerror="this.remove()">` : '';
     return `
       <div class="exp-header">
-        <div class="exp-header-left">
-          <div class="exp-dep-lbl">EXPERIENCE_PERIOD</div>
+        <div>
+          <div class="exp-role">${item.JobTitle.replace(/_/g, ' ')}</div>
+          <div class="exp-company">${item.companyName}</div>
           <div class="exp-period">${item.period}</div>
         </div>
-        ${logoHtml ? `<div class="exp-header-right">${logoHtml}</div>` : ''}
+        ${logoHtml}
       </div>
-      <div class="exp-accent"></div>
-      <div class="exp-obj-lbl">CORE_OBJECTIVES</div>
-      ${objectivesHtml}
+      ${highlightsHtml ? `<div class="exp-stats">${highlightsHtml}</div>` : ''}
+      <div class="exp-obj-lbl">${item.statusLive ? 'CURRENT OBJECTIVES' : 'OBJECTIVES COMPLETED'}</div>
+      <ul class="exp-objs${item.statusLive ? ' live' : ''}">${objectivesHtml}</ul>
       <div class="exp-tags">${tagsHtml}</div>
     `;
   }
@@ -266,49 +296,42 @@
     const experienceGrid = document.getElementById('experience-grid');
     if (!experienceGrid) return;
 
-    const sidebarHtml = experience.map((item, idx) => `
-      <div class="exp-job${idx === 0 ? ' on' : ''}" onclick="expSwitch(${idx})">
-        <div class="exp-job-header">
-          <div>
-            <div class="exp-job-tag">${item.jobTag}</div>
-            <div class="exp-job-name">${item.jobName}</div>
-            <div class="exp-job-st"><span class="sdot${item.statusLive ? ' live' : ''}"></span>${item.statusText}</div>
-            <div class="exp-job-period">${item.period}</div>
-          </div>
-          <div class="exp-job-chevron">▾</div>
-        </div>
+    const featuredIdx = Math.max(0, experience.findIndex(item => item.featured));
+
+    const jobHtml = (item, idx) => `
+      <div class="exp-job${idx === featuredIdx ? ' on' : ''}" data-job="${idx}">
+        <button class="exp-job-header" onclick="expSwitch(${idx})">
+          <span class="exp-marker${item.statusLive ? ' live' : ''}"></span>
+          <span class="exp-job-text">
+            <span class="exp-job-name">${item.JobTitle.replace(/_/g, ' ')}</span>
+            <span class="exp-job-company">${item.companyName}</span>
+            <span class="exp-job-period">${item.period}</span>
+          </span>
+          <span class="exp-job-chevron">▾</span>
+        </button>
         <div class="exp-acc-body">
           <div class="exp-acc-inner">${buildPanelHtml(item)}</div>
         </div>
       </div>
-    `).join('');
+    `;
+    // Like a quest log: current roles first, then completed ones
+    const groupHtml = (label, live) => {
+      const jobs = experience.map((item, idx) => (item.statusLive === live ? jobHtml(item, idx) : '')).join('');
+      return jobs ? `<div class="exp-group">${label}</div>${jobs}` : '';
+    };
+    const sidebarHtml = groupHtml('ACTIVE', true) + groupHtml('COMPLETED', false);
 
     const panelsHtml = experience.map((item, idx) => `
-      <div class="exp-panel${idx === 0 ? ' on' : ''}" id="ep${idx}">
+      <div class="exp-panel${idx === featuredIdx ? ' on' : ''}" id="ep${idx}">
         ${buildPanelHtml(item)}
       </div>
     `).join('');
 
     experienceGrid.innerHTML = `<div class="exp-sidebar">${sidebarHtml}</div>${panelsHtml}`;
 
-    const sidebar = experienceGrid.querySelector('.exp-sidebar');
-    const jobs = experienceGrid.querySelectorAll('.exp-job');
-    if (!sidebar || jobs.length === 0) return;
-
-    // On mobile, open the first experience accordion
-    if (window.innerWidth <= 900 && jobs.length > 0) {
-      jobs[0].classList.add('acc-open');
-    }
-
-    if (experience.length > 5) {
-      const rowHeight = jobs[0].getBoundingClientRect().height;
-      sidebar.style.maxHeight = `${Math.round(rowHeight * 5)}px`;
-      sidebar.style.overflowY = 'auto';
-      sidebar.style.overscrollBehavior = 'contain';
-    } else {
-      sidebar.style.maxHeight = '';
-      sidebar.style.overflowY = '';
-      sidebar.style.overscrollBehavior = '';
+    // On mobile, open the featured experience accordion
+    if (window.innerWidth <= 900) {
+      experienceGrid.querySelector('.exp-job.on').classList.add('acc-open');
     }
   }
 
@@ -322,11 +345,14 @@
         </div>
       </div>
     `).join('');
-    const statsHtml = stats.map(stat => `
-      <div class="pip-stat-row">
-        <span class="pip-stat-lbl">${stat.label}</span>
-        <div class="pip-stat-track"><div class="pip-stat-fill" data-w="${stat.value}"></div></div>
-        <span class="pip-stat-val">${stat.value}</span>
+    const educationHtml = education.map(item => `
+      <div class="edu-item">
+        <div class="edu-head">
+          <span class="edu-name">${item.name}</span>
+          <span class="edu-period">${item.period}</span>
+        </div>
+        <div class="edu-detail">${item.detail}</div>
+        ${item.notes.map(note => `<div class="edu-note">${note}</div>`).join('')}
       </div>
     `).join('');
     const interestsHtml = `
@@ -343,7 +369,7 @@
 
     document.getElementById('pip-bio').innerHTML = bioHtml;
     document.getElementById('pip-skills').innerHTML = skillsHtml;
-    document.getElementById('pip-stats').innerHTML = statsHtml;
+    document.getElementById('pip-education').innerHTML = educationHtml;
     document.getElementById('pip-interests').innerHTML = interestsHtml;
   }
 
@@ -351,86 +377,44 @@
     const projectsGrid = document.getElementById('projects-grid');
     if (!projectsGrid) return;
 
-    const escapeHtml = (value = '') => String(value)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/\"/g, '&quot;')
-      .replace(/'/g, '&#039;');
+    const buildProjectText = (project) => {
+      if (!project.action) return `<p class="proj-desc">${project.description}</p>`;
+      return `<dl class="proj-case">
+          ${project.problem ? `<dt>Problem</dt><dd>${project.problem}</dd>` : ''}
+          <dt>What I did</dt><dd>${project.action}</dd>
+          <dt>Result</dt><dd>${project.result}</dd>
+        </dl>`;
+    };
 
-    const hostFromUrl = (url) => {
-      try {
-        return new URL(url).hostname.replace(/^www\./, '');
-      } catch {
-        return url;
-      }
+    const buildProjectImage = (project) => {
+      const img = `<img class="proj-img" src="${project.image}" alt="${project.imageAlt}" width="1200" height="750" loading="lazy">`;
+      return project.links.length
+        ? `<a href="${project.links[0].url}" target="_blank" rel="noopener noreferrer" class="proj-img-wrap proj-project-link" aria-label="Open ${project.title}">${img}</a>`
+        : `<div class="proj-img-wrap">${img}</div>`;
     };
 
     projectsGrid.innerHTML = projects.map(project => `
-      <div class="proj-card">
-        <a href="${project.link}" target="_blank" rel="noopener noreferrer" class="proj-hero-link proj-project-link" aria-label="Open ${escapeHtml(project.title)}">
-          <div class="proj-card-top">
-            <span class="proj-idx">${project.idx} // ${project.code}</span>
-            <span class="proj-ico">${project.icon}</span>
-          </div>
-          <div class="proj-img-wrap">
-            <div class="proj-img-inner proj-meta-load" data-link="${project.link}">
-              <div class="proj-img-ph">[ LOADING METADATA ]</div>
-            </div>
-          </div>
-        </a>
+      <article class="proj-card${project.action ? ' proj-card-wide' : ''}">
+        ${buildProjectImage(project)}
         <div class="proj-body">
-          <div class="proj-title">${project.title}</div>
-          <div class="proj-desc">${project.description}</div>
-          <a href="${project.link}" target="_blank" rel="noopener noreferrer" class="proj-link proj-project-link">${project.cta}</a>
+          <div class="proj-idx">${project.code} // ${project.idx}</div>
+          <h3 class="proj-title">${project.title}</h3>
+          ${project.metric ? `<div class="proj-metric">${project.metric}</div>` : ''}
+          ${buildProjectText(project)}
+          <div class="proj-tools">${project.tools.map(tool => `<span>${tool}</span>`).join('')}</div>
+          ${project.links.length ? `<div class="proj-links">${project.links.map(link => `
+            <a href="${link.url}" target="_blank" rel="noopener noreferrer" class="proj-link proj-project-link">${link.label}</a>`).join('')}
+          </div>` : ''}
         </div>
-      </div>
+      </article>
     `).join('');
-
-    // Fetch link previews from microlink.io
-    document.querySelectorAll('.proj-meta-load').forEach((el, idx) => {
-      const link = el.dataset.link;
-      const host = hostFromUrl(link);
-
-      const renderHostFallback = () => {
-        el.innerHTML = `<div class="proj-preview-host">[ ${escapeHtml(host)} ]</div>`;
-      };
-
-      const timeoutId = setTimeout(() => {
-        if (el.innerHTML.includes('LOADING')) {
-          renderHostFallback();
-        }
-      }, 8000);
-
-      fetch(`https://api.microlink.io/?url=${encodeURIComponent(link)}`)
-        .then(res => res.json())
-        .then(data => {
-          clearTimeout(timeoutId);
-          if (data.data) {
-            const { title, description, image } = data.data;
-            const imgUrl = image?.url || '';
-            el.innerHTML = imgUrl 
-              ? `<img class="proj-preview-img" src="${imgUrl}" alt="Preview of ${escapeHtml(title || host)}" loading="lazy" referrerpolicy="no-referrer">`
-              : `<div class="proj-preview-fallback">
-                  <div class="proj-preview-title">${escapeHtml(title || host)}</div>
-                  <div class="proj-preview-desc">${escapeHtml(description || link)}</div>
-                </div>`;
-          } else {
-            renderHostFallback();
-          }
-        })
-        .catch(err => {
-          clearTimeout(timeoutId);
-          console.warn(`Failed to load preview for ${link}:`, err);
-          renderHostFallback();
-        });
-    });
   }
 
   function updateUI(idx, triggerType = 'scroll') {
     cur = idx;
     const d = data[idx];
 
+    document.body.dataset.section = sectionNames[idx];
     pfill.style.width   = d.progress + '%';
     plabel.textContent  = d.label;
     tl1.textContent     = d.tl1;
@@ -456,6 +440,11 @@
     const maxTop = sc.scrollHeight - sc.clientHeight;
     updateUI(safeIdx, 'navigation');
     sc.scrollTo({ top: Math.min(targetTop, maxTop), behavior: 'smooth' });
+  }
+
+  function sectionIndexFromHash() {
+    const target = window.location.hash.slice(1).toLowerCase();
+    return sectionNames.indexOf(target === 'project' ? 'projects' : target);
   }
 
   function viewResume() {
@@ -570,7 +559,18 @@
   slides.forEach(s => obs.observe(s));
 
   // Init
-  updateUI(0, 'init');
+  const initialSection = sectionIndexFromHash();
+  updateUI(initialSection >= 0 ? initialSection : 0, 'init');
+  if (initialSection >= 0) {
+    sc.scrollTo({
+      top: Math.min(slides[initialSection].offsetTop, sc.scrollHeight - sc.clientHeight),
+    });
+  }
+
+  window.addEventListener('hashchange', () => {
+    const section = sectionIndexFromHash();
+    if (section >= 0) goTo(section);
+  });
 
   // Keyboard nav
   document.addEventListener('keydown', e => {
@@ -581,28 +581,30 @@
   // Experience job switcher
   function expSwitch(idx) {
     const isMobile = window.innerWidth <= 900;
-    if (isMobile) {
-      document.querySelectorAll('.exp-job').forEach((j, i) => {
-        if (i === idx) { 
-          j.classList.toggle('acc-open');
-          j.classList.add('on');
-        }
-        else { 
-          j.classList.remove('acc-open');
-          j.classList.remove('on');
-        }
-      });
-    } else {
-      document.querySelectorAll('.exp-job').forEach((j,i)   => j.classList.toggle('on', i === idx));
-      document.querySelectorAll('.exp-panel').forEach((p,i) => p.classList.toggle('on', i === idx));
-    }
+    document.querySelectorAll('.exp-job').forEach(job => {
+      const selected = Number(job.dataset.job) === idx;
+      job.classList.toggle('on', selected);
+      job.classList.toggle('acc-open', isMobile && selected && !job.classList.contains('acc-open'));
+    });
+    document.querySelectorAll('.exp-panel').forEach((panel, i) => panel.classList.toggle('on', i === idx));
+    if (!isMobile) document.querySelector('.exp-job.on').scrollIntoView({ block: 'nearest' });
   }
+
+  // Left and right arrow keys change jobs while the Experience section is showing
+  document.addEventListener('keydown', e => {
+    if (sectionNames[cur] !== 'experience' || window.innerWidth <= 900) return;
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const jobs = [...document.querySelectorAll('.exp-job')];
+    const step = e.key === 'ArrowRight' ? 1 : -1;
+    const next = jobs[(jobs.findIndex(job => job.classList.contains('on')) + step + jobs.length) % jobs.length];
+    expSwitch(Number(next.dataset.job));
+  });
 
   // Pip-Boy tab switcher
   const pipSubLabels = {
     bio:       'SUBJECT_DATA',
     skills:    'TECHNICAL_AND_SOFT_SKILLS',
-    stats:     'STRENGTHS_ASSESSMENT',
+    education: 'EDUCATION_AND_CREDENTIALS',
     interests: 'PERSONAL_HOBBIES',
   };
 
@@ -610,26 +612,40 @@
     document.querySelectorAll('.pip-tab').forEach(t => t.classList.toggle('on', t.dataset.tab === tab));
     document.querySelectorAll('.pip-content').forEach(c => c.classList.toggle('on', c.id === 'pip-' + tab));
     document.getElementById('pip-subbar').textContent = pipSubLabels[tab] || '';
-    if (tab === 'stats') animateStatBars();
+
+    // Turn the dial and flicker the screen, like changing pages on the device
+    document.getElementById('pip-dial').style.setProperty('--turn', `${pipTabs.indexOf(tab) * 60 - 90}deg`);
+    const panel = document.querySelector('.pip-panel');
+    panel.classList.remove('pip-flicker');
+    void panel.offsetWidth;
+    panel.classList.add('pip-flicker');
   }
 
-  function animateStatBars() {
-    document.querySelectorAll('.pip-stat-fill').forEach(bar => {
-      const w = bar.dataset.w;
-      bar.style.width = '0%';
-      requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.width = w + '%'; }));
-    });
+  const pipTabs = ['bio', 'skills', 'education', 'interests'];
+
+  function pipStep(step) {
+    const current = pipTabs.indexOf(document.querySelector('.pip-tab.on').dataset.tab);
+    pipSwitch(pipTabs[(current + step + pipTabs.length) % pipTabs.length]);
   }
 
-  const aboutObs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        const activeTab = document.querySelector('.pip-tab.on')?.dataset.tab;
-        if (activeTab === 'stats') animateStatBars();
-      }
-    });
-  }, { root: sc, threshold: 0.5 });
-  aboutObs.observe(document.getElementById('about'));
+  // Left and right arrow keys change tabs while the About section is showing
+  document.addEventListener('keydown', e => {
+    if (sectionNames[cur] !== 'about') return;
+    if (e.key === 'ArrowRight') pipStep(1);
+    if (e.key === 'ArrowLeft') pipStep(-1);
+  });
+
+  // Status bar clock, in Singapore time
+  function updatePipClock() {
+    const now = new Date();
+    const zone = { timeZone: 'Asia/Singapore' };
+    document.getElementById('pip-date').textContent =
+      now.toLocaleDateString('en-GB', { ...zone, day: '2-digit', month: '2-digit', year: 'numeric' }).replace(/\//g, '.');
+    document.getElementById('pip-time').textContent =
+      now.toLocaleTimeString('en-GB', { ...zone, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  }
+  updatePipClock();
+  setInterval(updatePipClock, 1000);
 
   // Mobile: scroll beyond container edges to navigate pages
   function attachScrollBoundaryListeners() {
@@ -669,5 +685,6 @@
 
   attachScrollBoundaryListeners();
 </script>
+<script src="hero.js"></script>
 </body>
 </html>
