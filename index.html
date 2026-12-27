@@ -267,22 +267,27 @@
 
   function buildPanelHtml(item) {
     const objectivesHtml = item.objectives
-      .map((objective, objectiveIdx) => `
-        <div class="exp-obj"><div class="exp-obj-n">${String(objectiveIdx + 1).padStart(2, '0')}</div><div class="exp-obj-t">${objective}</div></div>
-      `).join('');
+      .map((objective, i) => `<li class="exp-obj" style="--i:${i}"><span class="exp-check"></span>${objective}</li>`)
+      .join('');
+    // Optional headline numbers, set per job in data.js
+    const highlightsHtml = (item.highlights || [])
+      .map(([value, label]) => `<div class="exp-stat"><b>${value}</b><span>${label}</span></div>`)
+      .join('');
     const tagsHtml = item.tags.map(tag => `<span class="exp-tag">${tag}</span>`).join('');
-    const logoHtml = item.logo ? `<img class="exp-logo" src="${item.logo}" alt="${item.companyName} logo">` : '';
+    // If a logo link stops working, the picture is removed instead of showing as broken
+    const logoHtml = item.logo ? `<img class="exp-logo" src="${item.logo}" alt="${item.companyName} logo" onerror="this.remove()">` : '';
     return `
       <div class="exp-header">
-        <div class="exp-header-left">
-          <div class="exp-dep-lbl">EXPERIENCE_PERIOD</div>
+        <div>
+          <div class="exp-role">${item.JobTitle.replace(/_/g, ' ')}</div>
+          <div class="exp-company">${item.companyName}</div>
           <div class="exp-period">${item.period}</div>
         </div>
-        ${logoHtml ? `<div class="exp-header-right">${logoHtml}</div>` : ''}
+        ${logoHtml}
       </div>
-      <div class="exp-accent"></div>
-      <div class="exp-obj-lbl">CORE_OBJECTIVES</div>
-      ${objectivesHtml}
+      ${highlightsHtml ? `<div class="exp-stats">${highlightsHtml}</div>` : ''}
+      <div class="exp-obj-lbl">${item.statusLive ? 'CURRENT OBJECTIVES' : 'OBJECTIVES COMPLETED'}</div>
+      <ul class="exp-objs${item.statusLive ? ' live' : ''}">${objectivesHtml}</ul>
       <div class="exp-tags">${tagsHtml}</div>
     `;
   }
@@ -293,22 +298,28 @@
 
     const featuredIdx = Math.max(0, experience.findIndex(item => item.featured));
 
-    const sidebarHtml = experience.map((item, idx) => `
-      <div class="exp-job${idx === featuredIdx ? ' on' : ''}" onclick="expSwitch(${idx})">
-        <div class="exp-job-header">
-          <div>
-            <div class="exp-job-tag">${item.JobTitle}</div>
-            <div class="exp-job-name">${item.companyName}</div>
-            <div class="exp-job-st"><span class="sdot${item.statusLive ? ' live' : ''}"></span>${item.statusText}</div>
-            <div class="exp-job-period">${item.period}</div>
-          </div>
-          <div class="exp-job-chevron">▾</div>
-        </div>
+    const jobHtml = (item, idx) => `
+      <div class="exp-job${idx === featuredIdx ? ' on' : ''}" data-job="${idx}">
+        <button class="exp-job-header" onclick="expSwitch(${idx})">
+          <span class="exp-marker${item.statusLive ? ' live' : ''}"></span>
+          <span class="exp-job-text">
+            <span class="exp-job-name">${item.JobTitle.replace(/_/g, ' ')}</span>
+            <span class="exp-job-company">${item.companyName}</span>
+            <span class="exp-job-period">${item.period}</span>
+          </span>
+          <span class="exp-job-chevron">▾</span>
+        </button>
         <div class="exp-acc-body">
           <div class="exp-acc-inner">${buildPanelHtml(item)}</div>
         </div>
       </div>
-    `).join('');
+    `;
+    // Like a quest log: current roles first, then completed ones
+    const groupHtml = (label, live) => {
+      const jobs = experience.map((item, idx) => (item.statusLive === live ? jobHtml(item, idx) : '')).join('');
+      return jobs ? `<div class="exp-group">${label}</div>${jobs}` : '';
+    };
+    const sidebarHtml = groupHtml('ACTIVE', true) + groupHtml('COMPLETED', false);
 
     const panelsHtml = experience.map((item, idx) => `
       <div class="exp-panel${idx === featuredIdx ? ' on' : ''}" id="ep${idx}">
@@ -318,26 +329,9 @@
 
     experienceGrid.innerHTML = `<div class="exp-sidebar">${sidebarHtml}</div>${panelsHtml}`;
 
-    const sidebar = experienceGrid.querySelector('.exp-sidebar');
-    const jobs = experienceGrid.querySelectorAll('.exp-job');
-    if (!sidebar || jobs.length === 0) return;
-
     // On mobile, open the featured experience accordion
-    const isMobile = window.innerWidth <= 900;
-    if (isMobile) {
-      jobs[featuredIdx].classList.add('acc-open');
-    }
-
-    // Desktop only: show five rows and scroll the rest
-    if (!isMobile && experience.length > 5) {
-      const visibleHeight = [...jobs].slice(0, 5).reduce((sum, job) => sum + job.getBoundingClientRect().height, 0);
-      sidebar.style.maxHeight = `${Math.round(visibleHeight)}px`;
-      sidebar.style.overflowY = 'auto';
-      sidebar.style.overscrollBehavior = 'contain';
-    } else {
-      sidebar.style.maxHeight = '';
-      sidebar.style.overflowY = '';
-      sidebar.style.overscrollBehavior = '';
+    if (window.innerWidth <= 900) {
+      experienceGrid.querySelector('.exp-job.on').classList.add('acc-open');
     }
   }
 
@@ -587,22 +581,24 @@
   // Experience job switcher
   function expSwitch(idx) {
     const isMobile = window.innerWidth <= 900;
-    if (isMobile) {
-      document.querySelectorAll('.exp-job').forEach((j, i) => {
-        if (i === idx) { 
-          j.classList.toggle('acc-open');
-          j.classList.add('on');
-        }
-        else { 
-          j.classList.remove('acc-open');
-          j.classList.remove('on');
-        }
-      });
-    } else {
-      document.querySelectorAll('.exp-job').forEach((j,i)   => j.classList.toggle('on', i === idx));
-      document.querySelectorAll('.exp-panel').forEach((p,i) => p.classList.toggle('on', i === idx));
-    }
+    document.querySelectorAll('.exp-job').forEach(job => {
+      const selected = Number(job.dataset.job) === idx;
+      job.classList.toggle('on', selected);
+      job.classList.toggle('acc-open', isMobile && selected && !job.classList.contains('acc-open'));
+    });
+    document.querySelectorAll('.exp-panel').forEach((panel, i) => panel.classList.toggle('on', i === idx));
+    if (!isMobile) document.querySelector('.exp-job.on').scrollIntoView({ block: 'nearest' });
   }
+
+  // Left and right arrow keys change jobs while the Experience section is showing
+  document.addEventListener('keydown', e => {
+    if (sectionNames[cur] !== 'experience' || window.innerWidth <= 900) return;
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const jobs = [...document.querySelectorAll('.exp-job')];
+    const step = e.key === 'ArrowRight' ? 1 : -1;
+    const next = jobs[(jobs.findIndex(job => job.classList.contains('on')) + step + jobs.length) % jobs.length];
+    expSwitch(Number(next.dataset.job));
+  });
 
   // Pip-Boy tab switcher
   const pipSubLabels = {

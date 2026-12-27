@@ -114,6 +114,11 @@ const experience = [
     statusLive: false,
     period: 'MAY 2024 — AUG 2026',
     logo: 'https://sinusclinic.sg/wp-content/uploads/2024/09/Prudential-Logo-1.png',
+    highlights: [
+      ['3', 'work-study stints'],
+      ['2', 'sales platforms'],
+      ['4', 'engineering teams'],
+    ],
     objectives: [
       'Completed three stints under the Prudential 3-Year Work-Study Programme: May to Aug 2024, May to Aug 2025 and Jan to Aug 2026.',
       'Worked with business users, product owners and QA to gather requirements and turn them into working solutions.',
@@ -130,6 +135,11 @@ const experience = [
     statusLive: false,
     period: 'SEP 2021 — APR 2024',
     logo: 'https://www.beveat.com/assets/BevEatLogo-B7f91Kw6.png',
+    highlights: [
+      ['2,000+', 'users supported'],
+      ['8 months', 'to build and launch'],
+      ['4', 'interns mentored'],
+    ],
     objectives: [
       'Built and launched a hawker centre ordering system within eight months, supporting over 2,000 users.',
       'Served as technical liaison for external stakeholders on requirements, timelines and documentation.',
@@ -171,6 +181,10 @@ const experience = [
     statusLive: false,
     period: 'JUL 2020 — OCT 2020',
     logo: 'https://static.wixstatic.com/media/bd5d08_0fb9cb77176444058b45d424f7168136~mv2.png/v1/fill/w_1252,h_172,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/invisiblelogoV3Untitled.png',
+    highlights: [
+      ['6', 'classes taught'],
+      ['4', 'schools'],
+    ],
     objectives: [
       'Taught fundamental coding to 6 classes of kindergarten kids across 4 different schools.',
       'Facilitated robotics & game-based workshops to make learning programming engaging and accessible.',
