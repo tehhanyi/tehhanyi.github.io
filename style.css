@@ -326,18 +326,20 @@
     .hero-btn {
       display: block;
       margin: 0 auto 16px auto;
-      border: 1px solid rgba(255,255,255,0.45);
+      width: 270px;
+      border: 1px solid rgba(0, 183, 255, 0.7);
       border-radius: 5px;
-      padding: 14px 50px;
+      padding: 14px 20px;
       font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: 0.22em;
+      font-size: 13px;
+      letter-spacing: 0.16em;
       color: var(--white);
-      background: transparent;
+      background: rgba(0, 8, 36, 0.82);
+      box-shadow: 0 0 16px rgba(0, 183, 255, 0.16), inset 0 0 14px rgba(0, 183, 255, 0.12);
       cursor: pointer;
       position: relative;
       overflow: hidden;
-      transition: color 0.3s ease;
+      transition: color 0.3s ease, box-shadow 0.3s ease;
       opacity: 0;
       animation: fi 0.6s ease 1.58s forwards;
     }
@@ -346,14 +348,131 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: var(--white);
+      background: var(--green);
       transform: translateX(-101%);
       transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
       z-index: 0;
     }
     .hero-btn span { position: relative; z-index: 1; }
     .hero-btn:hover::before { transform: translateX(0); }
-    .hero-btn:hover { color: #000; }
+    .hero-btn:hover { color: #00102c; box-shadow: 0 0 26px rgba(0, 183, 255, 0.6); }
+    .hero-btn:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
+
+    /* Animated skyline (drawn in hero.js) */
+    #hero-canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+    #hero-canvas.on { opacity: 1; }
+
+    /* Glitch slices that flash across the name every few seconds */
+    .hw { position: relative; white-space: nowrap; }
+    .hw.g { text-shadow: 0 0 34px rgba(0, 183, 255, 0.45); }
+    .hw.g::before,
+    .hw.g::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .hw.g::before { color: #7df9ff; animation: glitch-a 5s steps(1) 4s infinite; }
+    .hw.g::after  { color: #2b5bff; animation: glitch-b 5s steps(1) 4s infinite; }
+    @keyframes glitch-a {
+      0%, 7%, 100% { opacity: 0; }
+      1% { opacity: 1; clip-path: inset(12% 0 66% 0); transform: translateX(-10px); }
+      3% { opacity: 1; clip-path: inset(58% 0 22% 0); transform: translateX(8px); }
+      5% { opacity: 1; clip-path: inset(36% 0 50% 0); transform: translateX(-5px); }
+    }
+    @keyframes glitch-b {
+      0%, 7%, 100% { opacity: 0; }
+      1% { opacity: 1; clip-path: inset(70% 0 10% 0); transform: translateX(10px); }
+      3% { opacity: 1; clip-path: inset(24% 0 60% 0); transform: translateX(-8px); }
+      5% { opacity: 1; clip-path: inset(50% 0 34% 0); transform: translateX(6px); }
+    }
+
+    .hero-untyped { visibility: hidden; }
+    .hero-cursor {
+      display: inline-block;
+      width: 0.6em;
+      height: 1.1em;
+      margin-right: -0.6em;
+      vertical-align: text-bottom;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      animation: cursor-blink 1s steps(1) infinite;
+    }
+    @keyframes cursor-blink { 50% { opacity: 0; } }
+
+    /* ── START-UP TERMINAL ─────────────────── */
+    .booting .hw,
+    .booting .hero-sub,
+    .booting .hero-btn { animation-play-state: paused; }
+
+    #boot {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(ellipse at center, #04194a 0%, #010820 60%, var(--bg) 100%);
+      font-family: var(--mono);
+      color: #8fdcff;
+      cursor: pointer;
+    }
+    /* Switches off like an old tube screen */
+    #boot.off { animation: boot-off 0.38s ease-in forwards; }
+    @keyframes boot-off {
+      55%  { transform: scale(1, 0.006); filter: brightness(4); opacity: 1; }
+      100% { transform: scale(0, 0.004); filter: brightness(6); opacity: 0; }
+    }
+
+    .boot-screen {
+      width: min(520px, calc(100vw - 48px));
+      font-size: 16px;
+      line-height: 2;
+      text-shadow: 0 0 10px rgba(0, 183, 255, 0.8);
+    }
+    .boot-title { color: var(--white); margin-bottom: 12px; }
+    .boot-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      animation: boot-show 0.01s linear forwards;
+    }
+    @keyframes boot-show { to { opacity: 1; } }
+    .boot-line i { flex: 1; border-bottom: 2px dotted rgba(0, 183, 255, 0.4); }
+    .boot-line b { font-weight: 400; color: var(--white); }
+    .boot-bar {
+      height: 14px;
+      margin: 16px 0 12px;
+      padding: 2px;
+      border: 1px solid var(--green);
+    }
+    .boot-bar div {
+      height: 100%;
+      background: repeating-linear-gradient(90deg, var(--green) 0 8px, transparent 8px 11px);
+      animation: boot-fill 1.7s steps(24) both;
+    }
+    @keyframes boot-fill { from { width: 0; } to { width: 100%; } }
+    .boot-skip {
+      position: absolute;
+      bottom: 32px;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      color: rgba(143, 220, 255, 0.7);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hw.g::before, .hw.g::after { animation: none; }
+    }
 
     @keyframes fi { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
 

@@ -93,11 +93,12 @@
 
   <!-- ▸ HERO ─────────────────────────────── -->
   <section class="slide on" id="hero" data-i="0">
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
     <div class="hero-body">
       <div class="hero-title">
-        <span class="hw hw1">hi,</span>
-        <span class="hw hw2 g">harley's</span>
-        <span class="hw hw3">here</span>
+        <span class="hw hw1" data-text="hi,">hi,</span>
+        <span class="hw hw2 g" data-text="harley's">harley's</span>
+        <span class="hw hw3" data-text="here">here</span>
       </div>
       <p class="hero-sub">I TURN YOUR PROBLEMS INTO WORKING DIGITAL SOLUTIONS</p>
       <button class="hero-btn" onclick="goTo(1)"><span>VIEW PORTFOLIO</span></button>
@@ -688,5 +689,6 @@
 
   attachScrollBoundaryListeners();
 </script>
+<script src="hero.js"></script>
 </body>
 </html>
