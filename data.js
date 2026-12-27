@@ -1,5 +1,5 @@
 const bio = {
-  text: 'I\'m an <strong>Applied Computing (FinTech) graduate</strong> with a growing interest in business analysis, product and digital transformation. At Prudential, I worked with business users, product owners and QA to turn requirements into working insurance sales platforms.<br><br>I also build <strong>low-code and automated workflows</strong> with tools such as Power Automate and Google Apps Script. My development background, from C++ in 2018 to web and mobile apps today, helps me judge what is practical to build and explain it to the people who will use it.',
+  text: 'I turn business problems into <strong>digital products people use</strong>. I built and launched an ordering system in eight months that supported over 2,000 users, developed insurance sales platforms for <strong>web and mobile</strong>, and streamlined change approvals across four engineering teams.<br><br>I can take a project from first conversation to launch: gathering requirements, designing the interface, building the product and automating manual work with <strong>low-code and AI tools</strong>. With a FinTech degree and experience as a lead developer, I speak the language of both business and technical teams.<br><br><strong>Have a process to fix or an idea to build? Let\'s talk!</strong>',
 };
 
 const skills = [
