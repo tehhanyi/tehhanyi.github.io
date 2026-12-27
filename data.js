@@ -100,7 +100,7 @@ const experience = [
     statusText: 'ACTIVE_SESSION',
     statusLive: true,
     period: 'DEC 2026 — PRESENT',
-    logo: 'https://sg.linkedin.com/company/jane-ong-district',
+    logo: 'https://media.licdn.com/dms/image/v2/C4E0BAQGWVrg7mk4kfA/company-logo_400_400/company-logo_400_400/0/1646194367409/jane_ong_district_logo?e=1799884800&v=beta&t=zdqaiWKjAZLBQSvnyHZYY-LaUwzDYGEjbXYWaJS4sFE',
     objectives: [
       'Support the director on a freelance basis, mainly with digital marketing.',
     ],

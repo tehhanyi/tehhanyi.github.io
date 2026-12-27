@@ -124,6 +124,8 @@
 
       <!-- Right: Pip-Boy panel + CTA -->
       <div class="about-right anim">
+      <div class="pip-device">
+      <span class="pip-screw s1"></span><span class="pip-screw s2"></span><span class="pip-screw s3"></span><span class="pip-screw s4"></span>
       <div class="pip-panel">
 
         <!-- Pip-Boy top nav bar -->
@@ -147,7 +149,23 @@
         <!-- ── INTERESTS ── -->
         <div class="pip-content" id="pip-interests"></div>
 
+        <!-- ── STATUS BAR ── -->
+        <div class="pip-footer">
+          <span>SINGAPORE</span>
+          <span id="pip-date"></span>
+          <span id="pip-time"></span>
+          <span class="pip-footer-main">OPEN TO WORK</span>
+        </div>
+
       </div><!-- end pip-panel -->
+
+      <!-- Side controls: the dial steps through the tabs -->
+      <div class="pip-controls">
+        <span class="pip-lamp"></span>
+        <button class="pip-dial" id="pip-dial" onclick="pipStep(1)" aria-label="Next tab" title="Next tab"></button>
+        <span class="pip-vents"></span>
+      </div>
+      </div><!-- end pip-device -->
       </div>
     </div><!-- end about-inner -->
   </section>
@@ -597,7 +615,40 @@
     document.querySelectorAll('.pip-tab').forEach(t => t.classList.toggle('on', t.dataset.tab === tab));
     document.querySelectorAll('.pip-content').forEach(c => c.classList.toggle('on', c.id === 'pip-' + tab));
     document.getElementById('pip-subbar').textContent = pipSubLabels[tab] || '';
+
+    // Turn the dial and flicker the screen, like changing pages on the device
+    document.getElementById('pip-dial').style.setProperty('--turn', `${pipTabs.indexOf(tab) * 60 - 90}deg`);
+    const panel = document.querySelector('.pip-panel');
+    panel.classList.remove('pip-flicker');
+    void panel.offsetWidth;
+    panel.classList.add('pip-flicker');
   }
+
+  const pipTabs = ['bio', 'skills', 'education', 'interests'];
+
+  function pipStep(step) {
+    const current = pipTabs.indexOf(document.querySelector('.pip-tab.on').dataset.tab);
+    pipSwitch(pipTabs[(current + step + pipTabs.length) % pipTabs.length]);
+  }
+
+  // Left and right arrow keys change tabs while the About section is showing
+  document.addEventListener('keydown', e => {
+    if (sectionNames[cur] !== 'about') return;
+    if (e.key === 'ArrowRight') pipStep(1);
+    if (e.key === 'ArrowLeft') pipStep(-1);
+  });
+
+  // Status bar clock, in Singapore time
+  function updatePipClock() {
+    const now = new Date();
+    const zone = { timeZone: 'Asia/Singapore' };
+    document.getElementById('pip-date').textContent =
+      now.toLocaleDateString('en-GB', { ...zone, day: '2-digit', month: '2-digit', year: 'numeric' }).replace(/\//g, '.');
+    document.getElementById('pip-time').textContent =
+      now.toLocaleTimeString('en-GB', { ...zone, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  }
+  updatePipClock();
+  setInterval(updatePipClock, 1000);
 
   // Mobile: scroll beyond container edges to navigate pages
   function attachScrollBoundaryListeners() {

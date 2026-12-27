@@ -393,7 +393,7 @@
 
     .about-inner {
       width: 100%;
-      max-width: 1040px;
+      max-width: 1120px;
       padding: var(--section-content-top) 60px 70px;
       display: flex;
       flex-direction: row;
@@ -415,21 +415,13 @@
       width: 220px;
       height: 260px;
       background: #060b2b;
-      border: none;
+      border: 8px solid #101d45;
+      border-radius: 18px;
+      box-shadow: 0 0 0 1px rgba(0, 183, 255, 0.35), inset 0 0 30px rgba(0, 4, 20, 0.8), 0 12px 30px rgba(0,0,0,0.5);
       position: relative;
       flex-shrink: 0;
       overflow: hidden;
     }
-
-    .about-frame::before, .about-frame::after {
-      content: '';
-      position: absolute;
-      width: 20px;
-      height: 20px;
-      z-index: 3;
-    }
-    .about-frame::before { top: 0; left: 0; border-top: 2px solid var(--green); border-left: 2px solid var(--green); }
-    .about-frame::after  { bottom: 0; right: 0; border-bottom: 2px solid var(--green); border-right: 2px solid var(--green); }
 
     .about-frame-bg {
       width: 100%;
@@ -460,10 +452,9 @@
     .about-bio {
       font-family: var(--body);
       font-size: 15px;
-      font-weight: 300;
-      line-height: 1.7;
-      color: rgba(255,255,255,0.72);
-      margin-bottom: 22px;
+      font-weight: 400;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.88);
     }
     .about-bio strong { font-weight: 700; color: var(--white); }
 
@@ -490,71 +481,220 @@
     .about-btn:hover { background: var(--white); color: #000; }
     .about-btn-icon { color: var(--green); line-height: 1; }
 
-    /* ── PIP-BOY PANEL ─────────────────────── */
-    .pip-panel {
-      flex: 1;
-      border: 1px solid rgba(0, 183, 255, 0.28);
-      background: rgba(0, 10, 40, 0.55);
-      display: flex;
-      flex-direction: column;
-      min-height: 260px;
+    /* ── PIP-BOY DEVICE ────────────────────── */
+    /* Casing */
+    .pip-device {
       position: relative;
-      overflow: hidden;
+      display: flex;
+      gap: 14px;
+      padding: 20px 14px 20px 20px;
+      border-radius: 26px 38px 38px 26px;
+      border: 1px solid rgba(0, 183, 255, 0.35);
+      background:
+        repeating-linear-gradient(115deg, rgba(255,255,255,0.012) 0 2px, transparent 2px 6px),
+        linear-gradient(160deg, #14244f 0%, #0a1536 45%, #060d26 100%);
+      box-shadow:
+        inset 0 2px 0 rgba(150, 215, 255, 0.22),
+        inset 0 -8px 16px rgba(0, 0, 0, 0.55),
+        0 18px 44px rgba(0, 0, 0, 0.55),
+        0 0 34px rgba(0, 183, 255, 0.12);
     }
 
-    /* Corner brackets on the pip panel */
-    .pip-panel::before,
+    .pip-screw {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, transparent 43%, #020617 43% 57%, transparent 57%), #3a568c;
+      box-shadow: 0 1px 1px rgba(0,0,0,0.7);
+    }
+    .pip-screw.s1 { top: 6px; left: 22px; }
+    .pip-screw.s2 { top: 6px; right: 30px; }
+    .pip-screw.s3 { bottom: 6px; left: 22px; }
+    .pip-screw.s4 { bottom: 6px; right: 30px; }
+
+    /* Glass screen */
+    .pip-panel {
+      flex: 1;
+      min-width: 0;
+      height: clamp(290px, calc(100dvh - var(--section-content-top) - 150px), 520px);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      border: 3px solid #020617;
+      border-radius: 16px / 20px;
+      background: radial-gradient(ellipse at 50% 42%, #06275a 0%, #031339 55%, #010820 100%);
+      box-shadow: 0 0 0 1px rgba(0, 183, 255, 0.35), 0 0 22px rgba(0, 183, 255, 0.22);
+    }
+
+    /* Scanlines and curved-glass shading */
+    .pip-panel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background: repeating-linear-gradient(0deg, rgba(0, 183, 255, 0.05) 0 1px, transparent 1px 3px);
+      box-shadow: inset 0 0 60px rgba(0, 4, 20, 0.85), inset 0 0 14px rgba(0, 183, 255, 0.25);
+    }
+
+    /* Slow scan beam */
     .pip-panel::after {
       content: '';
       position: absolute;
-      width: 14px; height: 14px;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 70px;
       z-index: 2;
       pointer-events: none;
+      background: linear-gradient(to bottom, transparent, rgba(0, 183, 255, 0.09), transparent);
+      animation: pip-beam 7s linear infinite;
     }
-    .pip-panel::before { top: 0; left: 0; border-top: 1px solid var(--green); border-left: 1px solid var(--green); }
-    .pip-panel::after  { bottom: 0; right: 0; border-bottom: 1px solid var(--green); border-right: 1px solid var(--green); }
+    @keyframes pip-beam { from { transform: translateY(-80px); } to { transform: translateY(560px); } }
 
+    .pip-flicker > * { animation: pip-flicker 0.28s steps(4); }
+    @keyframes pip-flicker {
+      0%   { opacity: 0.25; transform: translateY(3px); }
+      40%  { opacity: 0.9;  transform: translateY(-1px); }
+      60%  { opacity: 0.5; }
+      100% { opacity: 1;    transform: none; }
+    }
+
+    /* Tabs sit on one line; the open tab breaks it */
     .pip-topbar {
       display: flex;
-      border-bottom: 1px solid rgba(0, 183, 255, 0.2);
-      background: rgba(0, 183, 255, 0.04);
+      flex-shrink: 0;
+      gap: 4px;
+      padding: 12px 16px 0;
+      position: relative;
+    }
+    .pip-topbar::after {
+      content: '';
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 0;
+      height: 2px;
+      background: var(--green);
+      box-shadow: 0 0 8px rgba(0, 183, 255, 0.7);
     }
 
     .pip-tab {
       flex: 1;
       font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: 0.15em;
-      padding: 9px 4px;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      padding: 7px 4px 9px;
       background: transparent;
-      border: none;
-      border-right: 1px solid rgba(0, 183, 255, 0.15);
-      color: rgba(255,255,255,0.3);
+      border: 2px solid transparent;
+      border-bottom: none;
+      color: rgba(120, 208, 255, 0.72);
       cursor: pointer;
-      transition: color 0.2s, background 0.2s;
+      transition: color 0.2s;
     }
-    .pip-tab:last-child { border-right: none; }
-    .pip-tab:hover { color: rgba(255,255,255,0.7); background: rgba(0, 183, 255, 0.06); }
-    .pip-tab.on { color: var(--green); background: rgba(0, 183, 255, 0.1); border-bottom: 2px solid var(--green); margin-bottom: -1px; }
+    .pip-tab:hover { color: var(--white); }
+    .pip-tab.on {
+      position: relative;
+      z-index: 1;
+      color: var(--white);
+      text-shadow: 0 0 10px rgba(0, 183, 255, 0.9);
+      border-color: var(--green);
+      background: #04194a;
+    }
+
+    .pip-tab:focus-visible,
+    .pip-dial:focus-visible {
+      outline: 2px solid var(--white);
+      outline-offset: 2px;
+    }
 
     .pip-subbar {
+      flex-shrink: 0;
       font-family: var(--mono);
-      font-size: 9px;
+      font-size: 11px;
       letter-spacing: 0.1em;
       color: var(--green);
-      padding: 6px 14px;
-      border-bottom: 1px solid rgba(0, 183, 255, 0.12);
-      background: rgba(0,183,255,0.03);
-      opacity: 0.75;
+      padding: 9px 20px 0;
+    }
+
+    /* Status bar */
+    .pip-footer {
+      flex-shrink: 0;
+      display: flex;
+      gap: 4px;
+      padding: 8px 12px 12px;
+    }
+    .pip-footer span {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      padding: 5px 12px;
+      color: #a9e2ff;
+      background: rgba(0, 183, 255, 0.18);
+      white-space: nowrap;
+    }
+    .pip-footer .pip-footer-main { flex: 1; text-align: right; color: var(--white); }
+
+    /* Side controls */
+    .pip-controls {
+      width: 46px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+    }
+
+    .pip-lamp {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #d9f5ff, var(--green) 55%, #004f86);
+      box-shadow: 0 0 12px var(--green), 0 0 0 3px #020617;
+      animation: pip-lamp 3s ease-in-out infinite;
+    }
+    @keyframes pip-lamp { 50% { opacity: 0.55; } }
+
+    .pip-dial {
+      --turn: -90deg;
+      width: 46px;
+      height: 46px;
+      padding: 0;
+      border: 3px solid #020617;
+      border-radius: 50%;
+      cursor: pointer;
+      background:
+        linear-gradient(#5fd2ff, #5fd2ff) 50% 4px / 3px 13px no-repeat,
+        radial-gradient(circle at 50% 50%, #233a70 0 38%, #101d45 40% 100%);
+      box-shadow: 0 0 0 2px #2b437a, 0 4px 8px rgba(0,0,0,0.6);
+      transform: rotate(var(--turn));
+      transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.6, 1), box-shadow 0.2s;
+    }
+    .pip-dial:hover { box-shadow: 0 0 0 2px var(--green), 0 0 16px rgba(0, 183, 255, 0.6); }
+
+    .pip-vents {
+      width: 28px;
+      height: 58px;
+      background: repeating-linear-gradient(0deg, #020617 0 5px, #22386c 5px 6px, transparent 6px 12px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pip-panel::after { display: none; }
+      .pip-lamp, .pip-flicker > * { animation: none; }
+      .pip-dial { transition: none; }
     }
 
     .pip-content {
       display: none;
-      padding: 16px 18px 18px;
+      padding: 14px 20px 14px;
       flex: 1;
+      min-height: 0;
       overflow-y: auto;
       scrollbar-width: thin;
-      scrollbar-color: rgba(0,183,255,0.2) transparent;
+      scrollbar-color: rgba(0,183,255,0.6) transparent;
     }
     .pip-content.on { display: flex; flex-direction: column; gap: 14px; }
 
@@ -563,25 +703,24 @@
 
     .pip-cat-label {
       font-family: var(--mono);
-      font-size: 8px;
-      letter-spacing: 0.13em;
+      font-size: 12px;
+      letter-spacing: 0.1em;
       color: var(--green);
-      opacity: 0.7;
     }
 
     .pip-badges { display: flex; flex-wrap: wrap; gap: 5px; }
 
     .pip-badge {
       font-family: var(--mono);
-      font-size: 8.5px;
-      letter-spacing: 0.07em;
-      padding: 4px 10px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      padding: 4px 9px;
       border: 1px solid rgba(0,183,255,0.3);
-      color: rgba(255,255,255,0.65);
+      color: rgba(255,255,255,0.88);
       background: rgba(0,183,255,0.06);
       transition: border-color 0.2s, color 0.2s;
     }
-    .pip-badge:hover { border-color: var(--green); color: var(--white); }
+    .pip-badge:hover { border-color: var(--green); background: var(--green); color: #00102c; }
 
     /* Interests tab */
     .int-grid {
@@ -600,7 +739,7 @@
       gap: 4px;
       transition: border-color 0.25s, background 0.25s;
     }
-    .int-card:hover { border-color: rgba(0,183,255,0.45); background: rgba(0,183,255,0.09); }
+    .int-card:hover { border-color: var(--green); background: rgba(0,183,255,0.22); }
 
     .int-icon {
       font-size: 18px;
@@ -611,16 +750,16 @@
 
     .int-name {
       font-family: var(--mono);
-      font-size: 9.5px;
-      letter-spacing: 0.12em;
+      font-size: 14px;
+      letter-spacing: 0.08em;
       color: var(--white);
     }
 
     .int-sub {
       font-family: var(--body);
-      font-size: 11px;
-      font-weight: 300;
-      color: rgba(255,255,255,0.4);
+      font-size: 13px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.72);
       line-height: 1.4;
     }
 
@@ -1061,7 +1200,10 @@
 
     /* Leave room for the side menu on small laptops and tablets */
     @media (min-width: 901px) and (max-width: 1100px) {
-      .proj-wrap { padding-right: 104px; padding-left: 40px; }
+      .proj-wrap,
+      .about-inner { padding-right: 104px; padding-left: 40px; }
+      .about-inner { gap: 24px; }
+      .about-frame { width: 170px; height: 204px; }
       .proj-card-wide .proj-img { object-fit: contain; }
     }
 
@@ -1089,7 +1231,7 @@
         flex-direction: column;
         align-items: center;
         gap: 20px;
-        padding: var(--section-content-top) 20px 56px;
+        padding: var(--section-content-top) 20px 84px;
       }
 
       .about-frame {
@@ -1097,10 +1239,28 @@
         height: 190px;
       }
 
-      .pip-panel {
+      /* Phone and tablet: controls move under the screen */
+      .pip-device {
         width: 100%;
-        max-width: 480px;
+        flex-direction: column;
+        gap: 10px;
+        padding: 18px 12px 12px;
+        border-radius: 24px;
       }
+
+      .pip-panel {
+        flex: none;
+        height: auto;
+        min-height: 360px;
+      }
+
+      .pip-controls {
+        width: 100%;
+        flex-direction: row;
+        padding: 2px 18px 8px;
+      }
+
+      .pip-vents { width: 58px; height: 24px; }
 
       .about-right {
         width: 100%;
@@ -1255,13 +1415,19 @@
       .sec-title { font-size: clamp(42px, 6vw, 72px); }
 
       /* Pip-Boy: smaller tab text */
-      .pip-tab { font-size: 9px; padding: 8px 2px; letter-spacing: 0.08em; }
+      .pip-topbar { padding: 10px 8px 0; gap: 0; }
+      .pip-topbar::after { left: 6px; right: 6px; }
+      .pip-tab { font-size: 12px; padding: 8px 2px; letter-spacing: 0; }
+      .pip-content { padding: 12px 14px; }
+      .pip-subbar { padding-left: 14px; }
+      .pip-footer { padding: 8px; }
+      .pip-footer span { font-size: 11px; padding: 5px 7px; letter-spacing: 0; }
 
       /* Interests: 2 col but more compact */
       .int-grid { gap: 6px; }
       .int-card { padding: 10px 10px; }
-      .int-name { font-size: 9px; }
-      .int-sub  { font-size: 10px; }
+      .int-name { font-size: 12px; letter-spacing: 0.02em; }
+      .int-sub  { font-size: 12px; }
 
       /* About frame even smaller on very small screens */
       .about-frame { width: 130px; height: 155px; }
