@@ -1577,6 +1577,10 @@
       .int-card { padding: 10px; }
       .int-name { font-size: 13px; letter-spacing: 0.02em; }
 
+      /* Up and down scrolls as usual; sideways is left to the swipes in index.html */
+      .pip-panel, .pip-panel *,
+      .exp-grid, .exp-grid * { touch-action: pan-y; }
+
       /* ── Experience: the list, then one job at a time ── */
       .exp-grid {
         flex: 1;
