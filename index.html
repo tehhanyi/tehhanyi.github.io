@@ -2,14 +2,54 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>harley's portfolio| Fintech, digitalisation and automation</title>
-  <meta name="description" content="Harley Teh Han Yi is a FinTech graduate in Singapore working across business analysis, digitalisation and automation.">
-  <meta property="og:title" content="Harley Teh Han Yi">
-  <meta property="og:description" content="FinTech graduate in Singapore working across business analysis, digitalisation and automation.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>harley's portfolio | Digitalisation &amp; Automation</title>
+  <meta name="description" content="Harley Teh Han Yi is a FinTech graduate in Singapore who turns business problems into digital products, from business analysis and automation to web and mobile apps.">
+  <link rel="canonical" href="https://harleys.dev/">
+
+  <!-- Link previews (LinkedIn, WhatsApp, Telegram) -->
+  <meta property="og:title" content="Harley Teh Han Yi | I turn problems into digital solutions">
+  <meta property="og:description" content="Portfolio of Harley Teh Han Yi: digitalisation, workflow automation, web and mobile projects, business analysis. Open to full-time roles and freelance work.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://harleys.dev/">
-  <meta property="og:image" content="https://harleys.dev/images/logo.png">
+  <meta property="og:site_name" content="Harley Teh Han Yi">
+  <meta property="og:image" content="https://harleys.dev/images/pic.jpg">
+  <meta property="og:image:width" content="500">
+  <meta property="og:image:height" content="500">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Tells Google who this site is about -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Harley Teh Han Yi",
+        "alternateName": ["Teh Han Yi", "harleys.dev", "FREELANCE AUTOMATION"],
+        "url": "https://harleys.dev/"
+      },
+      {
+        "@type": "ProfilePage",
+        "url": "https://harleys.dev/",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Harley Teh Han Yi",
+          "alternateName": ["Teh Han Yi", "Harley Teh"],
+          "description": "FinTech graduate in Singapore working across business analysis, digitalisation and automation",
+          "url": "https://harleys.dev/",
+          "image": "https://harleys.dev/images/pic.jpg",
+          "alumniOf": ["Singapore Institute of Technology", "Singapore Polytechnic", "Institute of Technical Education"],
+          "sameAs": [
+            "https://www.linkedin.com/in/tehhanyi/",
+            "https://github.com/tehhanyi"
+          ]
+        }
+      }
+    ]
+  }
+  </script>
+
   <link rel="icon" type="image/png" href="images/logo.png">
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&family=Barlow:wght@300;400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
@@ -39,6 +79,11 @@
 
   <nav id="rnav">
     <div class="rnav-meta" id="rnav-meta">01//INDEX<br>COORD: 1.3521 N</div>
+    <!-- Home is only shown in the phone menu bar -->
+    <div class="rnav-item rnav-home" data-s="0" onclick="goTo(0)">
+      <span class="rnav-label">HOME</span>
+      <div class="rnav-bar-wrap"><div class="rnav-bar"></div><div class="rnav-dot"></div></div>
+    </div>
     <div class="rnav-item" data-s="1" onclick="goTo(1)">
       <span class="rnav-label">ABOUT</span>
       <div class="rnav-bar-wrap"><div class="rnav-bar"></div><div class="rnav-dot"></div></div>
@@ -94,6 +139,14 @@
   <!-- ▸ HERO ─────────────────────────────── -->
   <section class="slide on" id="hero" data-i="0">
     <canvas id="hero-canvas" aria-hidden="true"></canvas>
+
+    <!-- Phones: live compass, and the button iPhones need before using motion (motion.js) -->
+    <div id="compass" aria-hidden="true" hidden>
+      <div class="compass-strip"><div id="compass-track"></div></div>
+      <span id="compass-text"></span>
+    </div>
+    <button id="motion-btn" hidden>◎ TURN ON MOTION</button>
+
     <div class="hero-body">
       <div class="hero-title">
         <span class="hw hw1" data-text="hi,">hi,</span>
@@ -110,7 +163,7 @@
   <section class="slide" id="about" data-i="1">
     <div class="sec-head">
       <div class="sec-tag anim">SECTION//01</div>
-      <div class="sec-title anim">ABOUT</div>
+      <h2 class="sec-title anim">ABOUT</h2>
     </div>
 
     <div class="about-inner">
@@ -175,7 +228,7 @@
   <section class="slide" id="experience" data-i="2">
     <div class="sec-head">
       <div class="sec-tag anim">SECTION//02</div>
-      <div class="sec-title anim">EXPERIENCE</div>
+      <h2 class="sec-title anim">EXPERIENCE</h2>
     </div>
 
     <div class="exp-wrap">
@@ -188,11 +241,18 @@
   <section class="slide" id="projects" data-i="3">
     <div class="sec-head">
       <div class="sec-tag anim">SECTION//03</div>
-      <div class="sec-title anim">PROJECTS</div>
+      <h2 class="sec-title anim">PROJECTS</h2>
     </div>
 
     <div class="proj-wrap">
-      <div class="proj-grid anim" id="projects-grid">
+      <div class="proj-screen">
+        <div class="proj-grid anim" id="projects-grid"></div>
+        <div class="proj-static" id="proj-static"></div>
+      </div>
+      <!-- Phones: drag the needle to tune between projects, or swipe the cards -->
+      <div class="tuner" id="tuner" role="slider" tabindex="0" aria-label="Choose a project" aria-valuemin="1">
+        <div class="tuner-scale" id="tuner-scale"></div>
+        <div class="tuner-needle"></div>
       </div>
     </div>
   </section>
@@ -238,7 +298,7 @@
     {
       progress: 0,
       label:  '⊙ BOOT_SEQUENCE',
-      tl1:    'SUBJECT ID // 270901-HARLEY',
+      tl1:    'SUBJECT ID // 270901-HARLEY TEH HAN YI',
       tl2:    'LOCATION // SINGAPORE',
       meta:   '00//HERO<br>LOG: LOADING...',
     },
@@ -307,11 +367,8 @@
             <span class="exp-job-company">${item.companyName}</span>
             <span class="exp-job-period">${item.period}</span>
           </span>
-          <span class="exp-job-chevron">▾</span>
+          <span class="exp-job-chevron">▶</span>
         </button>
-        <div class="exp-acc-body">
-          <div class="exp-acc-inner">${buildPanelHtml(item)}</div>
-        </div>
       </div>
     `;
     // Like a quest log: current roles first, then completed ones
@@ -327,16 +384,15 @@
       </div>
     `).join('');
 
-    experienceGrid.innerHTML = `<div class="exp-sidebar">${sidebarHtml}</div>${panelsHtml}`;
-
-    // On mobile, open the featured experience accordion
-    if (window.innerWidth <= 900) {
-      experienceGrid.querySelector('.exp-job.on').classList.add('acc-open');
-    }
+    experienceGrid.innerHTML = `
+      <div class="exp-sidebar">${sidebarHtml}</div>
+      <button class="exp-back" onclick="expBack()">◀ ALL EXPERIENCE</button>
+      ${panelsHtml}`;
   }
 
   function renderAbout() {
-    const bioHtml = `<p class="about-bio">${bio.text}</p>`;
+    const bioHtml = `
+      <p class="about-bio"><img class="bio-photo" src="images/pic.jpg" alt="">${bio.text}</p>`;
     const skillsHtml = skills.map(skill => `
       <div class="pip-skill-cat">
         <div class="pip-cat-label">${skill.category}</div>
@@ -434,10 +490,17 @@
     trackSectionView(idx, triggerType);
   }
 
+  // While a menu tap is scrolling, ignore the sections it passes on the way
+  let scrollTarget = null;
+  ['touchstart', 'wheel'].forEach(type => {
+    sc.addEventListener(type, () => { scrollTarget = null; }, { passive: true });
+  });
+
   function goTo(idx) {
     const safeIdx = Math.max(0, Math.min(idx, slides.length - 1));
     const targetTop = slides[safeIdx].offsetTop;
     const maxTop = sc.scrollHeight - sc.clientHeight;
+    scrollTarget = safeIdx;
     updateUI(safeIdx, 'navigation');
     sc.scrollTo({ top: Math.min(targetTop, maxTop), behavior: 'smooth' });
   }
@@ -455,7 +518,10 @@
   const obs = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (e.isIntersecting && e.intersectionRatio > 0.5) {
-        updateUI(parseInt(e.target.dataset.i), 'scroll');
+        const idx = parseInt(e.target.dataset.i);
+        if (scrollTarget !== null && scrollTarget !== idx) return;
+        scrollTarget = null;
+        updateUI(idx, 'scroll');
       }
     });
   }, { root: sc, threshold: 0.5 });
@@ -578,16 +644,117 @@
     if (e.key === 'ArrowUp'   || e.key === 'PageUp'  ) goTo(Math.max(cur - 1, 0));
   });
 
-  // Experience job switcher
+  // Experience job switcher. Phones show the list first, then the chosen job full size.
   function expSwitch(idx) {
-    const isMobile = window.innerWidth <= 900;
-    document.querySelectorAll('.exp-job').forEach(job => {
-      const selected = Number(job.dataset.job) === idx;
-      job.classList.toggle('on', selected);
-      job.classList.toggle('acc-open', isMobile && selected && !job.classList.contains('acc-open'));
-    });
+    document.querySelectorAll('.exp-job').forEach(job => job.classList.toggle('on', Number(job.dataset.job) === idx));
     document.querySelectorAll('.exp-panel').forEach((panel, i) => panel.classList.toggle('on', i === idx));
-    if (!isMobile) document.querySelector('.exp-job.on').scrollIntoView({ block: 'nearest' });
+    document.getElementById('experience-grid').classList.add('open');
+    document.querySelector('.exp-panel.on').scrollTop = 0;
+    if (window.innerWidth > 900) document.querySelector('.exp-job.on').scrollIntoView({ block: 'nearest' });
+  }
+
+  function expBack() {
+    document.getElementById('experience-grid').classList.remove('open');
+  }
+
+  // Phones: project cards sit side by side
+  const projGrid = document.getElementById('projects-grid');
+
+  function currentProject() {
+    const cards = [...projGrid.children];
+    const distance = card => Math.abs(card.offsetLeft - projGrid.offsetLeft - projGrid.scrollLeft);
+    // The last card can't reach the left edge, so the end of the row counts as the last card
+    if (projGrid.scrollLeft + projGrid.clientWidth >= projGrid.scrollWidth - 4) return cards.length - 1;
+    return cards.reduce((best, card, i) => (distance(card) < distance(cards[best]) ? i : best), 0);
+  }
+
+  function projStep(step, wrap = false) {
+    const wanted = currentProject() + step;
+    const next = wrap ? wanted % projectCount : Math.max(0, Math.min(wanted, projectCount - 1));
+    projGrid.scrollTo({ left: projGrid.children[next].offsetLeft - projGrid.offsetLeft, behavior: 'smooth' });
+  }
+
+  // Radio dial for the projects: each project is a station, with static in between
+  const tuner = document.getElementById('tuner');
+  const tunerScale = document.getElementById('tuner-scale');
+  const projStatic = document.getElementById('proj-static');
+  const lastStation = projectCount - 1;
+  let tuning = false;
+  let station = -1;
+  let snapTimer = 0;
+
+  tuner.setAttribute('aria-valuemax', projectCount);
+  tuner.style.setProperty('--stations', projectCount);
+  tunerScale.innerHTML = projects.map((_, i) => `<span>${String(i + 1).padStart(2, '0')}</span>`).join('');
+
+  // position runs from 0 (first project) to lastStation, with fractions in between
+  function showStation(position) {
+    tuner.style.setProperty('--position', position / lastStation);
+    const nearest = Math.round(position);
+    if (nearest === station) return;
+    station = nearest;
+    [...tunerScale.children].forEach((mark, i) => mark.classList.toggle('on', i === nearest));
+    tuner.setAttribute('aria-valuenow', nearest + 1);
+    tuner.setAttribute('aria-valuetext', projects[nearest].title);
+    if (tuning) navigator.vibrate?.(12); // a click for each station, on Android
+  }
+
+  function tuneTo(e) {
+    const scale = tunerScale.getBoundingClientRect();
+    const half = scale.width / projectCount / 2; // the first and last marks sit half a step in
+    const amount = (e.clientX - scale.left - half) / (scale.width - half * 2);
+    const position = Math.max(0, Math.min(1, amount)) * lastStation;
+    projGrid.scrollLeft = (position / lastStation) * (projGrid.scrollWidth - projGrid.clientWidth);
+    projStatic.style.opacity = Math.abs(position - Math.round(position)) * 1.7;
+    showStation(position);
+  }
+
+  function endTuning() {
+    if (!tuning) return;
+    tuning = false;
+    tuner.classList.remove('tuning');
+    projStatic.style.opacity = 0;
+    projGrid.scrollTo({ left: projGrid.children[station].offsetLeft - projGrid.offsetLeft, behavior: 'smooth' });
+    showStation(station);
+    snapTimer = setTimeout(() => { projGrid.style.scrollSnapType = ''; }, 500);
+  }
+
+  tuner.addEventListener('pointerdown', e => {
+    clearTimeout(snapTimer);
+    tuning = true;
+    tuner.classList.add('tuning', 'used');
+    tuner.setPointerCapture(e.pointerId);
+    projGrid.style.scrollSnapType = 'none'; // lets the cards slide freely under the dial
+    tuneTo(e);
+  });
+  tuner.addEventListener('pointermove', e => { if (tuning) tuneTo(e); });
+  tuner.addEventListener('pointerup', endTuning);
+  tuner.addEventListener('pointercancel', endTuning);
+  tuner.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') projStep(1);
+    if (e.key === 'ArrowLeft') projStep(-1);
+  });
+
+  // Swiping the cards moves the needle too
+  projGrid.addEventListener('scroll', () => {
+    const range = projGrid.scrollWidth - projGrid.clientWidth;
+    if (!tuning && !projGrid.style.scrollSnapType && range > 0) showStation((projGrid.scrollLeft / range) * lastStation);
+  }, { passive: true });
+  showStation(0);
+
+  // Static picture, drawn once
+  {
+    const noise = document.createElement('canvas');
+    noise.width = 128;
+    noise.height = 128;
+    const pen = noise.getContext('2d');
+    for (let y = 0; y < 128; y += 2) {
+      for (let x = 0; x < 128; x += 2) {
+        pen.fillStyle = `rgba(110, 205, 255, ${Math.random() ** 2})`;
+        pen.fillRect(x, y, 2, 1);
+      }
+    }
+    projStatic.style.backgroundImage = `url(${noise.toDataURL()})`;
   }
 
   // Left and right arrow keys change jobs while the Experience section is showing
@@ -646,45 +813,8 @@
   }
   updatePipClock();
   setInterval(updatePipClock, 1000);
-
-  // Mobile: scroll beyond container edges to navigate pages
-  function attachScrollBoundaryListeners() {
-    const attachToContainer = (container) => {
-      if (!container) return;
-      container.addEventListener('wheel', (e) => {
-        const isMobileView = window.innerWidth <= 640;
-        if (!isMobileView) return;
-
-        const scrollTop = container.scrollTop;
-        const scrollHeight = container.scrollHeight;
-        const clientHeight = container.clientHeight;
-        const isAtBottom = scrollTop + clientHeight >= scrollHeight - 5;
-        const isAtTop = scrollTop <= 5;
-
-        // Scroll down beyond bottom -> next page
-        if (e.deltaY > 0 && isAtBottom) {
-          e.preventDefault();
-          goTo(Math.min(cur + 1, slides.length - 1));
-        }
-        // Scroll up beyond top -> previous page
-        else if (e.deltaY < 0 && isAtTop && cur > 0) {
-          e.preventDefault();
-          goTo(Math.max(cur - 1, 0));
-        }
-      }, { passive: false });
-    };
-
-    // Attach to experience sidebar
-    const expSidebar = document.querySelector('.exp-sidebar');
-    attachToContainer(expSidebar);
-
-    // Attach to project grid
-    const projGrid = document.querySelector('.proj-grid');
-    attachToContainer(projGrid);
-  }
-
-  attachScrollBoundaryListeners();
 </script>
 <script src="hero.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>
