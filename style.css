@@ -288,6 +288,18 @@
 
     .hero-body { text-align: center; position: relative; z-index: 2; }
 
+    .hero-name {
+      font-family: var(--mono);
+      font-size: 18px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #8fdcff;
+      margin-bottom: 18px;
+      opacity: 0;
+      animation: fi 0.6s ease 0.2s forwards;
+    }
+
     .hero-title {
       font-family: var(--display);
       font-size: clamp(58px, 8.8vw, 130px);
@@ -410,6 +422,7 @@
     @keyframes cursor-blink { 50% { opacity: 0; } }
 
     /* ── START-UP TERMINAL ─────────────────── */
+    .booting .hero-name,
     .booting .hw,
     .booting .hero-sub,
     .booting .hero-btn { animation-play-state: paused; }
@@ -999,7 +1012,6 @@
     }
 
     .exp-job-chevron { display: none; }
-    .exp-acc-body { display: none; }
 
     /* The selected quest is shown inverted, like the Pip-Boy menus */
     @media (min-width: 901px) {
@@ -1399,207 +1411,473 @@
       .proj-card-wide .proj-img { object-fit: contain; }
     }
 
+    #compass,
+    #motion-btn { display: none; }
+
+    /* Only used on phones and tablets */
+    .rnav-home,
+    .bio-photo,
+    .exp-back,
+    .tuner,
+    .proj-static { display: none; }
+
+    /* ═══════════════════════════════════════════
+       PHONES AND TABLETS
+       Every section is exactly one screen tall.
+    ═══════════════════════════════════════════ */
     @media (max-width: 900px) {
-      :root { --section-content-top: 160px; }
-
-      #sc { scroll-snap-type: y proximity; }
-
-      .slide {
-        min-height: 100dvh;
-        height: auto;
+      :root {
+        --section-content-top: 66px;
+        --menu-height: calc(54px + env(safe-area-inset-bottom));
       }
 
-      .sec-head { top: 50px; }
+      /* dvh leaves out the browser's own bars, so nothing hides behind them */
+      #sc,
+      .slide { height: 100dvh; }
+      .slide { scroll-snap-stop: always; }
 
-      .hero-title {
-        font-size: clamp(42px, 11vw, 88px);
-        flex-wrap: wrap;
-        justify-content: center;
-      }
-      .hero-body { padding: 0 22px; }
+      /* No fade-in, so sections are never blank while swiping */
+      .anim { opacity: 1; transform: none; transition: none; }
 
-      /* About: stack photo above pip panel */
-      .about-inner {
-        flex-direction: column;
-        align-items: center;
-        gap: 20px;
-        padding: var(--section-content-top) 20px 84px;
-      }
-
-      .about-frame {
-        width: 160px;
-        height: 190px;
-      }
-
-      /* Phone and tablet: controls move under the screen */
-      .pip-device {
-        width: 100%;
-        flex-direction: column;
-        gap: 10px;
-        padding: 18px 12px 12px;
-        border-radius: 24px;
-      }
-
-      .pip-panel {
-        flex: none;
-        height: auto;
-        min-height: 360px;
-      }
-
-      .pip-controls {
-        width: 100%;
+      /* Menu bar along the bottom */
+      #rnav {
+        left: 0;
+        right: 0;
+        top: auto;
+        bottom: 0;
+        transform: none;
         flex-direction: row;
-        padding: 2px 18px 8px;
+        align-items: stretch;
+        height: var(--menu-height);
+        padding: 0 8px env(safe-area-inset-bottom);
+        background: #020a28;
+        border-top: 1px solid rgba(0, 183, 255, 0.45);
       }
-
-      .pip-vents { width: 58px; height: 24px; }
-
-      .about-right {
-        width: 100%;
-        max-width: 480px;
+      .rnav-meta { display: none; }
+      .rnav-item,
+      .rnav-home {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 6px;
+        padding: 0;
+        -webkit-tap-highlight-color: transparent;
       }
-
-      /* Experience: switch to accordion */
-      .exp-wrap,
-      .proj-wrap {
-        padding: var(--section-content-top) 16px 72px;
+      .rnav-label {
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        color: rgba(169, 226, 255, 0.75);
       }
-
-      .exp-grid {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: auto;
-        height: auto;
-        border-width: 6px;
-      }
-
-      /* The list is full width and each job opens underneath its title */
-      .exp-sidebar {
-        border-right: none;
-        overflow: visible;
-      }
-      .exp-panel { display: none !important; }
-
-      .exp-job-header { padding: 11px 14px; }
-      .exp-group { padding-left: 14px; }
-
-      .exp-job-chevron {
-        display: block;
-        color: var(--green);
-        transition: transform 0.3s ease;
-      }
-      .exp-job.acc-open .exp-job-chevron { transform: rotate(180deg); }
-      .exp-job.acc-open { background: rgba(0, 183, 255, 0.1); }
-
-      .exp-acc-body {
-        display: grid;
-        grid-template-rows: 0fr;
-        transition: grid-template-rows 0.4s cubic-bezier(0.16,1,0.3,1);
-        visibility: hidden;
-      }
-      .exp-acc-inner { overflow: hidden; padding: 0 14px; }
-      .exp-job.acc-open .exp-acc-body { grid-template-rows: 1fr; visibility: visible; }
-      .exp-job.acc-open .exp-acc-inner { padding: 8px 14px 18px; }
-
-      /* The title above already shows the role, company and dates */
-      .exp-acc-inner .exp-header { display: none; }
-      .exp-stat { flex-basis: 100px; padding: 8px 10px; }
-      .exp-stat b { font-size: 24px; }
-
-      /* Projects: single column, picture on top */
-      .proj-grid {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 18px;
-        max-height: calc(100dvh - var(--section-content-top) - 56px);
-        padding-right: 6px;
-      }
-
-      .proj-card-wide { display: flex; }
-
-      .proj-card-wide .proj-img-wrap {
-        aspect-ratio: 16 / 10;
-        min-height: 0;
-        border-right: none;
-        border-bottom: 1px solid rgba(0, 183, 255, 0.28);
-      }
-
-      .proj-body { padding: 16px 16px 20px; }
-      .proj-title { font-size: 26px; }
-    }
-
-    @media (max-width: 640px) {
-      /* Keep the icons off the text once past the first screen */
-      body[data-section]:not([data-section="hero"]) #social-dock { display: none; }
-
-      :root { --section-content-top: 140px; }
-
-      #tl,
-      #tr { font-size: 9px; }
-
-      #tl { left: 14px; top: 14px; }
-      #tr { right: 14px; top: 14px; gap: 10px; }
-
-      #social-dock {
-        right: 14px;
-        bottom: 14px;
-        gap: 8px;
-      }
-
-      .social-link { width: 30px; height: 30px; }
-      .social-svg  { width: 17px; height: 17px; }
+      .rnav-bar { width: 0; height: 2px; transition: width 0.3s ease; }
+      .rnav-item.on .rnav-bar { width: 22px; height: 2px; }
+      .rnav-dot { display: none; }
 
       #bprog,
       #br { display: none; }
 
-      #rnav {
-        left: 50%;
-        right: auto;
-        top: auto;
-        bottom: 14px;
-        transform: translateX(-50%);
+      /* Corner text and social icons belong to the first screen only */
+      #tl { left: 16px; top: 14px; }
+      #tr { right: 16px; top: 14px; gap: 10px; }
+      body[data-section]:not([data-section="hero"]) :is(#tl, #tr, #social-dock) { display: none; }
+      #social-dock {
+        left: 0;
+        right: 0;
+        bottom: calc(var(--menu-height) + 14px);
         flex-direction: row;
-        gap: 14px;
+        justify-content: center;
+        gap: 18px;
+        pointer-events: none;
+      }
+      .social-link { width: 44px; height: 44px; pointer-events: all; }
+
+      .hero-title {
+        font-size: clamp(42px, 12vw, 88px);
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-bottom: 28px;
+      }
+      .hero-name { font-size: 15px; letter-spacing: 0.14em; margin-bottom: 12px; }
+      .hero-sub { margin-bottom: 30px; }
+      .hero-body { padding: 0 22px 60px; }
+
+      .sec-head { top: 14px; }
+      .sec-tag { display: none; }
+      .sec-title { font-size: 44px; }
+
+      .about-inner,
+      .exp-wrap,
+      .proj-wrap {
+        height: 100%;
+        max-width: 640px;
+        margin: 0 auto;
+        padding: var(--section-content-top) 12px calc(var(--menu-height) + 12px);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
       }
 
-      .rnav-meta { display: none; }
-      .rnav-item { padding: 4px 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-      .rnav-label { font-size: 9px; letter-spacing: 0.1em; }
-      .rnav-bar-wrap {
-        flex-direction: row;
-        align-items: center;
-        gap: 0;
-      }
-      .rnav-bar {
-        width: 0;
-        height: 2px;
-        transition: width 0.35s cubic-bezier(0.16,1,0.3,1);
-      }
-      .rnav-dot { display: none; }
-      .rnav-item.on .rnav-bar {
-        width: 12px;
-        height: 2px;
+      /* ── About: the device fills the screen ── */
+      .about-frame { display: none; }
+      .bio-photo {
+        display: block;
+        float: left;
+        width: 92px;
+        height: 108px;
+        margin: 4px 14px 6px 0;
+        object-fit: cover;
+        border: 3px solid #101d45;
+        border-radius: 10px;
+        box-shadow: 0 0 0 1px rgba(0, 183, 255, 0.45);
       }
 
-      .sec-head { top: 38px; }
-      .sec-title { font-size: clamp(42px, 6vw, 72px); }
+      .about-right { min-height: 0; }
+      .pip-device {
+        flex: 1;
+        min-height: 0;
+        flex-direction: column;
+        padding: 16px 9px;
+        border-radius: 24px;
+      }
+      .pip-screw.s1, .pip-screw.s2 { top: 4px; }
+      .pip-screw.s3, .pip-screw.s4 { bottom: 4px; }
+      .pip-panel { height: auto; min-height: 0; }
+      .pip-controls,
+      .pip-subbar { display: none; }
 
-      /* Pip-Boy: smaller tab text */
-      .pip-topbar { padding: 10px 8px 0; gap: 0; }
+      .pip-topbar { padding: 8px 8px 0; gap: 0; }
       .pip-topbar::after { left: 6px; right: 6px; }
-      .pip-tab { font-size: 12px; padding: 8px 2px; letter-spacing: 0; }
+      .pip-tab { font-size: 13px; padding: 11px 2px; letter-spacing: 0; }
       .pip-content { padding: 12px 14px; }
-      .pip-subbar { padding-left: 14px; }
-      .pip-footer { padding: 8px; }
+      .pip-content.on { gap: 10px; }
+      .pip-footer { padding: 6px 8px 8px; }
       .pip-footer span { font-size: 11px; padding: 5px 7px; letter-spacing: 0; }
 
-      /* Interests: 2 col but more compact */
-      .int-grid { gap: 6px; }
-      .int-card { padding: 10px 10px; }
-      .int-name { font-size: 12px; letter-spacing: 0.02em; }
-      .int-sub  { font-size: 12px; }
+      .about-bio { font-size: 14.5px; line-height: 1.5; }
 
-      /* About frame even smaller on very small screens */
-      .about-frame { width: 130px; height: 155px; }
+      /* Skills as short lines instead of boxes */
+      #pip-skills.on { gap: 6px; }
+      .pip-skill-cat { gap: 0; }
+      .pip-badges { display: block; font-size: 12px; line-height: 1.45; }
+      .pip-badge {
+        display: inline-block;
+        margin-right: 0.5em;
+        padding: 0;
+        border: none;
+        background: none;
+        letter-spacing: 0;
+      }
+      .pip-badge:hover { background: none; color: var(--white); }
+      .pip-badge:not(:last-child)::after { content: ' /'; color: var(--green); }
+      /* Certifications are long, so each one gets its own line */
+      .pip-skill-cat:last-child .pip-badge { display: block; }
+      .pip-skill-cat:last-child .pip-badge::after { content: none; }
+
+      .int-grid { gap: 6px; }
+      .int-card { padding: 10px; }
+      .int-name { font-size: 13px; letter-spacing: 0.02em; }
+
+      /* ── Experience: the list, then one job at a time ── */
+      .exp-grid {
+        flex: 1;
+        min-height: 0;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        border-width: 6px;
+      }
+      .exp-sidebar { flex: 1; min-height: 0; border-right: none; padding: 4px 0 8px; }
+      /* Swiping past the end of the list moves on to the next section */
+      .exp-sidebar,
+      .exp-panel { overscroll-behavior: auto; }
+      .exp-group { padding: 8px 14px 3px; }
+      .exp-job-header { align-items: center; padding: 8px 14px; min-height: 48px; }
+      .exp-marker { margin-top: 0; }
+      .exp-job-text { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; }
+      .exp-job-name { width: 100%; }
+      .exp-job-company { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .exp-job-chevron { display: block; font-size: 10px; color: var(--green); }
+
+      .exp-grid:not(.open) .exp-panel,
+      .exp-grid.open .exp-sidebar { display: none; }
+      .exp-grid.open .exp-back {
+        display: block;
+        flex-shrink: 0;
+        padding: 13px 16px;
+        border: none;
+        border-bottom: 1px solid rgba(0, 183, 255, 0.45);
+        background: rgba(0, 183, 255, 0.12);
+        font-family: var(--mono);
+        font-size: 13px;
+        text-align: left;
+        color: var(--white);
+        cursor: pointer;
+      }
+      .exp-panel { flex: 1; min-height: 0; padding: 16px 16px 20px; }
+      .exp-header { margin-bottom: 12px; gap: 12px; }
+      .exp-role { font-size: 30px; }
+      .exp-company { font-size: 15px; }
+      .exp-logo { max-width: 64px; max-height: 56px; }
+      .exp-stats { flex-wrap: nowrap; gap: 6px; margin-bottom: 14px; }
+      .exp-stat { flex: 1 1 0; padding: 7px 9px; }
+      .exp-stat b { font-size: 22px; }
+      .exp-stat span { font-size: 12px; display: block; }
+      .exp-obj { font-size: 14.5px; line-height: 1.45; margin-bottom: 8px; }
+
+      /* ── Projects: swipe sideways, one card at a time ── */
+      .proj-grid {
+        flex: 1;
+        min-width: 0;
+        min-height: 0;
+        max-height: none;
+        display: flex;
+        gap: 10px;
+        padding: 0;
+        overflow-x: auto;
+        overflow-y: hidden;
+        overscroll-behavior: contain auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+      }
+      .proj-grid::-webkit-scrollbar { display: none; }
+
+      .proj-card,
+      .proj-card-wide {
+        flex: 0 0 calc(100% - 22px);
+        display: flex;
+        overflow-y: auto;
+        scroll-snap-align: start;
+        border-radius: 14px;
+        scrollbar-width: none;
+      }
+      .proj-img-wrap,
+      .proj-card-wide .proj-img-wrap {
+        flex-shrink: 0;
+        aspect-ratio: 16 / 10;
+        max-height: 36dvh;
+        min-height: 0;
+        border-right: none;
+        border-bottom: 1px solid rgba(0, 183, 255, 0.28);
+      }
+      .proj-body { flex: 1 0 auto; padding: 14px 16px 14px; gap: 8px; }
+      .proj-idx { font-size: 12px; }
+      .proj-title { font-size: 25px; }
+      .proj-metric { font-size: 16px; }
+      .proj-desc,
+      .proj-case { font-size: 14.5px; line-height: 1.45; }
+      .proj-desc { flex: none; }
+      .proj-links { margin-top: auto; }
+      .proj-case dd { margin-bottom: 5px; }
+      .proj-tools span { padding: 3px 7px; }
+      .proj-link { padding: 10px 0; }
+
+      .proj-screen { position: relative; flex: 1; min-height: 0; display: flex; }
+
+      /* Static between stations */
+      .proj-static {
+        display: block;
+        position: absolute;
+        inset: 0;
+        border-radius: 14px;
+        opacity: 0;
+        pointer-events: none;
+        background-color: rgba(0, 8, 36, 0.55);
+      }
+      .proj-screen:has(+ .tuning) .proj-static { animation: static-noise 0.25s steps(1) infinite; }
+      @keyframes static-noise {
+        0%  { background-position: 0 0; }
+        25% { background-position: 46px 71px; }
+        50% { background-position: 93px 22px; }
+        75% { background-position: 19px 104px; }
+      }
+
+      /* Radio dial */
+      .tuner {
+        --position: 0;
+        display: block;
+        flex-shrink: 0;
+        position: relative;
+        height: 62px;
+        overflow: hidden;
+        border: 4px solid #101d45;
+        border-radius: 16px;
+        background: linear-gradient(180deg, #031339, #06275a 55%, #031339);
+        box-shadow: 0 0 0 1px rgba(0, 183, 255, 0.45), inset 0 0 18px rgba(0, 4, 20, 0.8);
+        cursor: grab;
+        touch-action: pan-y;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .tuner:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+      .tuner-scale { position: absolute; inset: 0 8px; display: flex; }
+      .tuner-scale span {
+        flex: 1;
+        padding-top: 8px;
+        text-align: center;
+        font-family: var(--mono);
+        font-size: 14px;
+        color: rgba(169, 226, 255, 0.6);
+        /* one tall mark per station, short marks between them */
+        background:
+          linear-gradient(#a9e2ff, #a9e2ff) 50% 100% / 2px 18px no-repeat,
+          repeating-linear-gradient(90deg, rgba(0, 183, 255, 0.6) 0 1px, transparent 1px 20%) 0 100% / 100% 9px no-repeat;
+      }
+      .tuner-scale span.on { font-size: 17px; line-height: 16px; color: var(--white); text-shadow: 0 0 10px var(--green); }
+      .tuner-needle {
+        --step: calc((100% - 16px) / var(--stations, 9));
+        position: absolute;
+        top: 27px; /* stays clear of the numbers */
+        bottom: 0;
+        left: calc(8px + var(--step) / 2 + var(--position) * (100% - 16px - var(--step)));
+        width: 3px;
+        margin-left: -1.5px;
+        background: var(--white);
+        box-shadow: 0 0 12px 3px var(--green);
+        pointer-events: none;
+      }
+      .tuner:not(.tuning) .tuner-needle { transition: left 0.18s ease-out; }
+      .tuning { cursor: grabbing; }
+
+      /* The needle wiggles until the dial is first used, to show that it moves */
+      .slide.on .tuner:not(.used) .tuner-needle { animation: tuner-hint 1.4s ease-in-out 0.8s 3; }
+      @keyframes tuner-hint {
+        0%, 60%, 100% { transform: none; }
+        20% { transform: translateX(16px); }
+        40% { transform: translateX(-5px); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .slide.on .tuner:not(.used) .tuner-needle,
+        .proj-screen:has(+ .tuning) .proj-static { animation: none; }
+      }
     }
 
+    /* ── PHONE MOTION (motion.js) ───────────── */
+    @media (max-width: 900px) and (pointer: coarse) {
+      #compass:not([hidden]),
+      #motion-btn:not([hidden]) {
+        display: block;
+        position: absolute;
+        top: 62px;
+        left: 50%;
+        z-index: 3;
+        transform: translateX(-50%);
+        font-family: var(--mono);
+      }
 
+      #motion-btn {
+        min-height: 44px;
+        padding: 0 18px;
+        border: 1px solid rgba(0, 183, 255, 0.6);
+        border-radius: 22px;
+        background: rgba(0, 8, 36, 0.8);
+        font-size: 13px;
+        letter-spacing: 0.06em;
+        color: #a9e2ff;
+        white-space: nowrap;
+      }
 
+      /* Heading strip, like a helmet display */
+      #compass { width: min(300px, 80vw); text-align: center; }
+      .compass-strip {
+        position: relative;
+        height: 30px;
+        overflow: hidden;
+        border-bottom: 2px solid var(--green);
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 22% 78%, transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 22% 78%, transparent);
+      }
+      #compass-track { position: absolute; left: 50%; bottom: 0; height: 100%; will-change: transform; }
+      #compass-track i {
+        position: absolute;
+        bottom: 0;
+        width: 40px;
+        height: 100%;
+        margin-left: -20px;
+        font-style: normal;
+        font-size: 15px;
+        line-height: 18px;
+        color: #a9e2ff;
+      }
+      #compass-track i::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        width: 1px;
+        height: 6px;
+        background: rgba(0, 183, 255, 0.7);
+      }
+      #compass-track i.major::after { height: 10px; background: #a9e2ff; }
+      #compass::before {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 34px;
+        transform: translateX(-50%);
+        border: 5px solid transparent;
+        border-top: none;
+        border-bottom: 7px solid var(--white);
+      }
+      #compass-text { display: block; margin-top: 13px; font-size: 13px; color: var(--white); }
+
+      /* The devices lean slightly with the phone */
+      .motion-on .pip-device,
+      .motion-on .slide.on .exp-grid {
+        transform:
+          perspective(900px)
+          rotateY(calc(var(--tilt-x, 0) * 5deg))
+          rotateX(calc(var(--tilt-y, 0) * -4deg));
+      }
+      .motion-on .hero-body {
+        transform: translate3d(calc(var(--tilt-x, 0) * 10px), calc(var(--tilt-y, 0) * -8px), 0);
+      }
+      .motion-on .proj-img { scale: 1.08; translate: calc(var(--tilt-x, 0) * 8px) calc(var(--tilt-y, 0) * -6px); }
+
+      /* Light sliding across the glass */
+      .motion-on .pip-panel::after,
+      .motion-on .exp-grid::before {
+        content: '';
+        position: absolute;
+        inset: -30%;
+        z-index: 4;
+        height: auto;
+        pointer-events: none;
+        animation: none;
+        background: linear-gradient(115deg, transparent 38%, rgba(170, 228, 255, 0.13) 47%, rgba(170, 228, 255, 0.05) 53%, transparent 60%);
+        transform: translate3d(calc(var(--tilt-x, 0) * 45%), calc(var(--tilt-y, 0) * 14%), 0);
+      }
+
+      /* Signal interference after a shake */
+      .shaken #sc { animation: interference 0.7s steps(1); }
+      @keyframes interference {
+        0%   { transform: translateX(-9px) skewX(-2deg); }
+        14%  { transform: translateX(8px) skewX(1.5deg); }
+        28%  { transform: translate(-5px, 4px); }
+        42%  { transform: translateX(6px) skewX(-1deg); }
+        60%  { transform: translate(-3px, -2px); }
+        80%  { transform: translateX(2px); }
+        100% { transform: none; }
+      }
+    }
+
+    /* Small phones: make room for the compass above the name */
+    @media (max-width: 900px) and (max-height: 620px) and (pointer: coarse) {
+      .hero-body { padding-bottom: 0; }
+      #compass:not([hidden]),
+      #motion-btn:not([hidden]) { top: 50px; }
+      #compass-text { display: none; }
+    }
+
+    /* Phones held sideways are too short for one-screen sections, so they scroll freely */
+    @media (max-width: 900px) and (max-height: 480px) {
+      #sc { scroll-snap-type: none; }
+      .slide { height: auto; min-height: 100dvh; }
+      .about-inner,
+      .exp-wrap,
+      .proj-wrap { height: 560px; }
+      #hero { padding: 40px 0 60px; }
+      #social-dock,
+      #compass:not([hidden]),
+      #motion-btn:not([hidden]) { display: none; }
+    }

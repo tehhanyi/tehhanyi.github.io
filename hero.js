@@ -10,6 +10,8 @@
   // Shows random symbols that settle into the real word, left to right
   function decodeWord(el, delay) {
     const text = el.dataset.text;
+    if (el.dataset.decoding) return;
+    el.dataset.decoding = '1';
     setTimeout(() => {
       el.style.width = `${el.offsetWidth}px`; // stops the title from shifting while the symbols change
       const start = performance.now();
@@ -21,6 +23,7 @@
         if (settled >= text.length) {
           clearInterval(timer);
           el.style.width = '';
+          delete el.dataset.decoding;
         }
       }, 45);
     }, delay);
@@ -119,11 +122,21 @@
   let beacons = [];      // blinking rooftop lights
   let windows = [];      // windows that switch on and off
   let traffic = [];
+  const EDGE = 40;       // extra city drawn past both sides, so tilting never shows a gap
   let dust = [];
   let pointer = 0;       // -1 (left) to 1 (right)
   let drift = 0;         // smoothed pointer
+  let lean = 0;          // phone tilted up or down, -1 to 1
+  let surge = 0;         // extra energy after a shake, fades from 1 to 0
+  let gridOffset = 0;
   let sceneStart = 0;
   let frame = 0;
+
+  // How far each layer moves with the mouse or a tilted phone. Nearer layers move more.
+  const isTouch = window.matchMedia('(pointer: coarse)').matches;
+  const shift = isTouch
+    ? { city: 26, traffic: 46, dust: 70, grid: 90 }
+    : { city: 10, traffic: 0, dust: 0, grid: 40 };
 
   // Repeatable random numbers, so the city keeps its shape when the window is resized
   function seeded(seed) {
@@ -216,14 +229,15 @@
     beacons = [];
     windows = [];
     city = document.createElement('canvas');
-    city.width = canvas.width;
+    city.width = canvas.width + EDGE * 2 * ratio;
     city.height = canvas.height;
     const c = city.getContext('2d');
     c.scale(ratio, ratio);
+    c.translate(EDGE, 0);
     c.lineWidth = 1;
 
     const rand = seeded(270901);
-    for (let x = -20; x < w + 20;) {
+    for (let x = -EDGE; x < w + EDGE;) {
       const width = unit * (0.14 + rand() * 0.16);
       // The business district rises in the middle, lower at both sides
       const middle = Math.max(0, 1 - Math.abs(x / w - 0.52) * 4);
@@ -304,9 +318,9 @@
   }
 
   // Neon floor grid that moves towards the visitor
-  function drawGrid(time) {
+  function drawGrid() {
     const depth = h - horizon;
-    const vanishX = w / 2 - drift * 40;
+    const vanishX = w / 2 - drift * shift.grid;
     const fade = ctx.createLinearGradient(0, horizon, 0, h);
     fade.addColorStop(0, `rgba(${BLUE},0.05)`);
     fade.addColorStop(0.35, `rgba(${BLUE},0.34)`);
@@ -319,7 +333,7 @@
       ctx.lineTo(vanishX + i * gap * 1.7, h);
     }
     for (let i = 0; i < 12; i += 1) {
-      const p = ((i + time * 0.35) % 12) / 12;
+      const p = ((i + gridOffset) % 12) / 12;
       const y = horizon + depth * p ** 2.4;
       ctx.moveTo(0, y);
       ctx.lineTo(w, y);
@@ -330,6 +344,8 @@
   function draw(time, delta) {
     ctx.clearRect(0, 0, w, h);
     drift += (pointer - drift) * Math.min(1, delta * 4);
+    surge = Math.max(0, surge - delta * 0.7);
+    gridOffset += delta * (0.35 + surge * 5);
 
     // Glow behind the city
     const glow = ctx.createLinearGradient(0, horizon - unit * 1.3, 0, horizon);
@@ -344,11 +360,15 @@
     ctx.beginPath();
     ctx.rect(0, 0, w, horizon);
     ctx.clip();
-    ctx.translate(-drift * 10, (1 - rise) * unit * 1.1);
+    ctx.translate(-drift * shift.city, (1 - rise) * unit * 1.1 + Math.max(0, lean) * 8);
+    // The wheel stands further back, so it moves less
+    ctx.save();
+    ctx.translate(drift * shift.city * 0.6, 0);
     drawFlyer(time);
-    ctx.drawImage(city, 0, 0, w, h);
+    ctx.restore();
+    ctx.drawImage(city, -EDGE, 0, w + EDGE * 2, h);
     windows.forEach(({ x, y, size, phase }) => {
-      if (Math.sin(time * 0.9 + phase) < 0.2) return;
+      if (surge < 0.1 && Math.sin(time * 0.9 + phase) < 0.2) return;
       ctx.fillStyle = '#b5e9ff';
       ctx.fillRect(x, y, size, size);
     });
@@ -365,7 +385,7 @@
 
     // Flying traffic
     traffic.forEach(car => {
-      car.x += car.speed * delta;
+      car.x += car.speed * delta * (1 + surge * 5);
       if (car.x < -60) car.x = w + 60;
       if (car.x > w + 60) car.x = -60;
       const tail = car.x - Math.sign(car.speed) * car.length;
@@ -373,19 +393,19 @@
       trail.addColorStop(0, `rgba(150,225,255,${0.75 * rise})`);
       trail.addColorStop(1, `rgba(${BLUE},0)`);
       ctx.fillStyle = trail;
-      ctx.fillRect(Math.min(car.x, tail), car.y, car.length, 1.6);
+      ctx.fillRect(Math.min(car.x, tail) - drift * shift.traffic, car.y, car.length, 1.6);
     });
 
-    drawGrid(time);
+    drawGrid();
     ctx.fillStyle = `rgba(${BLUE},0.85)`;
     ctx.fillRect(0, horizon, w, 1.5);
 
     // Glowing dust
     dust.forEach(mote => {
-      mote.y -= mote.speed * delta;
+      mote.y -= mote.speed * delta * (1 + surge * 12);
       if (mote.y < -5) mote.y = h + 5;
       ctx.fillStyle = `rgba(120,215,255,${0.15 + 0.3 * Math.abs(Math.sin(time * 0.7 + mote.phase))})`;
-      ctx.fillRect(mote.x + Math.sin(time * 0.4 + mote.phase) * 14, mote.y, mote.size, mote.size);
+      ctx.fillRect(mote.x + Math.sin(time * 0.4 + mote.phase) * 14 - drift * shift.dust, mote.y - lean * shift.dust * 0.6, mote.size, mote.size);
     });
   }
 
@@ -418,9 +438,21 @@
       if (entry.isIntersecting) frame = requestAnimationFrame(loop);
     }).observe(hero);
 
-    window.addEventListener('pointermove', e => {
-      pointer = (e.clientX / window.innerWidth) * 2 - 1;
-    }, { passive: true });
+    if (!isTouch) {
+      window.addEventListener('pointermove', e => {
+        pointer = (e.clientX / window.innerWidth) * 2 - 1;
+      }, { passive: true });
+    }
+
+    // Sent by motion.js on phones
+    window.addEventListener('phonetilt', e => {
+      pointer = e.detail.x;
+      lean = e.detail.y;
+    });
+    window.addEventListener('phoneshake', () => {
+      surge = 1;
+      document.querySelectorAll('.hw').forEach((el, i) => decodeWord(el, i * 90));
+    });
   }
 
   // Links straight to another section (such as #projects) skip the start-up screen
