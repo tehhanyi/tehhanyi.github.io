@@ -802,6 +802,78 @@
     if (e.key === 'ArrowLeft') pipStep(-1);
   });
 
+  // Sideways swipes on phones. The content follows the finger; a short swipe springs back.
+  // content() is what moves. left() and right() return the action for that direction, or null if there is none.
+  function addSwipe(area, { content, left, right }) {
+    let start = null;
+    let moved = 0;
+    let sideways = false;
+
+    function finish(completed) {
+      if (!start) return;
+      const quick = performance.now() - start.time < 300;
+      const action = moved < 0 ? left() : right();
+      const el = content();
+      start = null;
+      if (!sideways) return;
+
+      const from = el.style.transform;
+      el.style.transform = '';
+      el.style.opacity = '';
+      if (completed && action && Math.abs(moved) > (quick ? 35 : 80)) {
+        action();
+        content().animate(
+          [{ transform: `translateX(${moved < 0 ? 60 : -60}px)`, opacity: 0.2 }, { transform: 'none', opacity: 1 }],
+          { duration: 220, easing: 'ease-out' },
+        );
+      } else {
+        el.animate([{ transform: from }, { transform: 'none' }], { duration: 180, easing: 'ease-out' });
+      }
+    }
+
+    area.addEventListener('touchstart', e => {
+      if (e.touches.length > 1 || window.innerWidth > 900) { finish(false); return; }
+      start = { x: e.touches[0].clientX, y: e.touches[0].clientY, time: performance.now() };
+      moved = 0;
+      sideways = false;
+    }, { passive: true });
+
+    area.addEventListener('touchmove', e => {
+      if (!start) return;
+      const dx = e.touches[0].clientX - start.x;
+      const dy = e.touches[0].clientY - start.y;
+      if (!sideways) {
+        if (Math.hypot(dx, dy) < 10) return;
+        if (Math.abs(dx) < Math.abs(dy) * 1.2) { start = null; return; } // an up or down scroll
+        sideways = true;
+      }
+      moved = dx;
+      const allowed = dx < 0 ? left() : right();
+      const el = content();
+      el.style.transform = `translateX(${dx * (allowed ? 0.7 : 0.15)}px)`; // resists when there is nowhere to go
+      el.style.opacity = allowed ? Math.max(0.35, 1 - Math.abs(dx) / 320) : 1;
+    }, { passive: true });
+
+    area.addEventListener('touchend', () => finish(true));
+    area.addEventListener('touchcancel', () => finish(false));
+  }
+
+  // About: swipe left for the next tab, right for the previous one
+  const pipIndex = () => pipTabs.indexOf(document.querySelector('.pip-tab.on').dataset.tab);
+  addSwipe(document.querySelector('.pip-panel'), {
+    content: () => document.querySelector('.pip-content.on'),
+    left: () => (pipIndex() < pipTabs.length - 1 ? () => pipStep(1) : null),
+    right: () => (pipIndex() > 0 ? () => pipStep(-1) : null),
+  });
+
+  // Experience: swipe right on an open job to go back to the list
+  const expGrid = document.getElementById('experience-grid');
+  addSwipe(expGrid, {
+    content: () => expGrid.querySelector(expGrid.classList.contains('open') ? '.exp-panel.on' : '.exp-sidebar'),
+    left: () => null,
+    right: () => (expGrid.classList.contains('open') ? expBack : null),
+  });
+
   // Status bar clock, in Singapore time
   function updatePipClock() {
     const now = new Date();
